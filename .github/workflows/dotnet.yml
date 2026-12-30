@@ -24,6 +24,7 @@ jobs:
       - name: Build and pack
         run: |
           dotnet restore
+          dotnet tool restore
           dotnet build -c Release --no-restore
           dotnet pack NIF.NET -c Release --no-build -o artifacts
       - name: Test release safeguards
@@ -56,6 +57,8 @@ jobs:
           name: verification
           path: |
             artifacts/benchmark.csv
+            artifacts/coverage.cobertura.xml
+            artifacts/stryker/reports/mutation-report.*
             artifacts/*.json
             artifacts/report.html
             artifacts/README.md

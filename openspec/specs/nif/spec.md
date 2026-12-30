@@ -164,3 +164,17 @@ The validator SHALL reproduce the compact examples in the [python-stdnum NIF doc
 #### Scenario: NIF-016-01 Check external reference examples
 - **WHEN** the documented DNI, NIE, entity and M identifiers are supplied without separators
 - **THEN** 54362315K, X5253868R, B64717838 and M1234567L pass while B64717839 fails
+
+### Requirement: NIF-017 Measure test effectiveness
+
+The Release pipeline SHALL measure structural coverage and test sensitivity
+to mutations. Restore the pinned tool with `dotnet tool restore` before verification.
+
+#### Scenario: NIF-017-01 Cover lines and branches
+- **WHEN** Coverlet collects coverage from the Release suite
+- **THEN** all instrumented lines and branches are covered, with nonzero totals
+
+#### Scenario: NIF-017-02 Detect mutations
+- **WHEN** Stryker.NET mutates the library
+- **THEN** at least one mutant is evaluated and tests kill at least 95% of eligible mutants
+- **AND** ignored and uncompilable mutants are excluded while timeouts receive no credit
