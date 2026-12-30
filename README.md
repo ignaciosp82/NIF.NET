@@ -23,7 +23,7 @@ bool isValidNie = nifValidator.IsValid("X1234567L", NIFType.Foreigner);
 
 ## CI and NuGet
 
-Pull requests targeting main, pushes to main, v-prefixed tags and manual runs
+Pull requests, pushes to main, v-prefixed tags and manual runs
 build the Release package using PackageVersion from NIF.NET.csproj.
 Download the NIF.NET artifact from GitHub Actions after all VeriTrellis
 requirements pass. The verification artifact contains the plan, HTML report
