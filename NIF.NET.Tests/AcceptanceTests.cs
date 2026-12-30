@@ -14,6 +14,7 @@ public class AcceptanceTests
     [InlineData("12345678Z", NIFType.NaturalPerson)]
     [InlineData("X1234567L", NIFType.Foreigner)]
     [InlineData("A87692000", NIFType.LegalPerson)]
+    [InlineData("K1234567L", NIFType.SpecialPerson)]
     public void TypeSelection(string input, NIFType expected)
     {
         Assert.True(validator.IsValid(input));
@@ -63,4 +64,26 @@ public class AcceptanceTests
             Check(prefix + "0000000J", NIFType.LegalPerson, letter);
         }
     }
+
+    [Theory]
+    [InlineData("K1234567L", true)]
+    [InlineData("l1234567l", true)]
+    [InlineData("M1234567L", true)]
+    [InlineData("K0000000T", true)]
+    [InlineData("K1234567X", false)]
+    [InlineData("L1234567X", false)]
+    [InlineData("M1234567P", false)]
+    [InlineData("MA234567L", false)]
+    [InlineData("K12345678", false)]
+    public void SpecialIdentifiers(string input, bool expected)
+        => Check(input, NIFType.SpecialPerson, expected);
+
+    [Theory]
+    [InlineData("54362315K", true)]
+    [InlineData("X5253868R", true)]
+    [InlineData("B64717838", true)]
+    [InlineData("B64717839", false)]
+    [InlineData("M1234567L", true)]
+    public void ReferenceExamples(string input, bool expected)
+        => Assert.Equal(expected, validator.IsValid(input));
 }

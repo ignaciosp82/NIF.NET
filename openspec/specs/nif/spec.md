@@ -1,8 +1,8 @@
 # NIF.NET acceptance contract
 
 Validation covers syntax and checksum only. It cannot establish assignment,
-ownership or registration with the Spanish tax authority. Special personal
-identifiers starting with K, L or M are outside the supported formats.
+ownership or registration with the Spanish tax authority. Support for K, L and M
+is limited to the seven-digit body. Alphanumeric bodies are outside this scope.
 
 ## Requirements
 
@@ -127,3 +127,19 @@ The candidate SHALL preserve results for the fixed 1.0.2 consumer corpus.
 #### Scenario: NIF-015-01 Compare published behavior
 - **WHEN** the same application runs against NuGet.org version 1.0.2 and the local package with independent caches
 - **THEN** all eight inputs yield identical results for automatic validation and each original type
+
+### Requirement: NIF-007 Recognize numeric K, L and M identifiers
+
+SpecialPerson SHALL use the seven ASCII digits after K, L or M for the DNI checksum.
+
+#### Scenario: NIF-007-01 Recognize numeric K, L and M identifiers
+- **WHEN** the body is 1234567
+- **THEN** all three prefixes accept L, reject an incorrect letter and remain distinct from DNI, NIE and entity types
+
+### Requirement: NIF-008 Check external reference examples
+
+The validator SHALL reproduce the compact examples in the [python-stdnum NIF documentation](https://arthurdejong.org/python-stdnum/doc/2.1/stdnum.es.nif). This is an interoperability check. Regulatory review against RD 1065/2007 articles 19–20 and Orden EHA/451/2008 remains pending.
+
+#### Scenario: NIF-008-01 Check external reference examples
+- **WHEN** the documented DNI, NIE, entity and M identifiers are supplied without separators
+- **THEN** 54362315K, X5253868R, B64717838 and M1234567L pass while B64717839 fails

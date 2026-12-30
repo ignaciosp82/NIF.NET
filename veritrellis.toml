@@ -79,3 +79,13 @@ timeout_seconds = 180
 selector = "regression"
 command = ["python3", ".github/check_consumer.py", "regression"]
 timeout_seconds = 180
+
+[profiles.SpecialIdentifiers]
+selector = "SpecialIdentifiers"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.SpecialIdentifiers", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180
+
+[profiles.ReferenceExamples]
+selector = "ReferenceExamples"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.ReferenceExamples", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180
