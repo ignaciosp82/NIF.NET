@@ -136,10 +136,10 @@ SpecialPerson SHALL use the seven ASCII digits after K, L or M for the DNI check
 - **WHEN** the body is 1234567
 - **THEN** all three prefixes accept L, reject an incorrect letter and remain distinct from DNI, NIE and entity types
 
-### Requirement: NIF-008 Check external reference examples
+### Requirement: NIF-016 Check external reference examples
 
-The validator SHALL reproduce the compact examples in the [python-stdnum NIF documentation](https://arthurdejong.org/python-stdnum/doc/2.1/stdnum.es.nif). This is an interoperability check. Regulatory review against RD 1065/2007 articles 19–20 and Orden EHA/451/2008 remains pending.
+The validator SHALL reproduce the compact examples in the [python-stdnum NIF documentation](https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/es/nif.py). This is an interoperability check. Regulatory review against RD 1065/2007 articles 19–20 and Orden EHA/451/2008 remains pending.
 
-#### Scenario: NIF-008-01 Check external reference examples
+#### Scenario: NIF-016-01 Check external reference examples
 - **WHEN** the documented DNI, NIE, entity and M identifiers are supplied without separators
 - **THEN** 54362315K, X5253868R, B64717838 and M1234567L pass while B64717839 fails
