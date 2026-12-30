@@ -1,8 +1,6 @@
 name: CI and NuGet
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -65,38 +63,3 @@ jobs:
           name: NIF.NET
           path: artifacts/*.nupkg
           if-no-files-found: error
-
-  publish-report:
-    needs: build
-    if: >-
-      ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    concurrency: veritrellis-report
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: veritrellis
-          path: public
-      - uses: actions/download-artifact@v4
-        with:
-          name: verification
-          path: verification
-      - name: Publish the report for the current main revision
-        working-directory: public
-        run: |
-          git fetch --depth=1 origin main
-          if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
-            echo "A newer revision is on main. Skipping this report."
-            exit 0
-          fi
-          jq -e --arg sha "$GITHUB_SHA" '.revision == $sha' ../verification/gate.json
-          cp ../verification/{README.md,report.html} .
-          cp ../verification/badges/{gate,requirements,criteria}.svg badges/
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md report.html badges
-          git diff --cached --quiet && exit 0
-          git commit -m "Verify main at $GITHUB_SHA"
-          git push origin HEAD:veritrellis
