@@ -1,0 +1,73 @@
+# NIF.NET acceptance contract
+
+Validation covers syntax and checksum only. It cannot establish assignment,
+ownership or registration with the Spanish tax authority. Special personal
+identifiers starting with K, L or M are outside the supported formats.
+
+## Requirements
+
+### Requirement: NIF-001 Select the identifier type
+
+IsValid SHALL accept a supported identifier automatically or when its type matches.
+
+#### Scenario: NIF-001-01 Automatic detection
+- **WHEN** callers omit the type for 12345678Z, X1234567L or A87692000
+- **THEN** all three return true
+
+#### Scenario: NIF-001-02 Restrict validation to the requested type
+- **WHEN** the same inputs are checked against each NIFType
+- **THEN** only NaturalPerson, Foreigner and LegalPerson respectively return true
+- **AND** an undefined type such as 999 returns false
+
+### Requirement: NIF-002 Package the library
+
+The Release package SHALL provide the declared library and documentation.
+
+#### Scenario: NIF-002-01 Inspect the package
+- **WHEN** CI opens artifacts/NIF.NET.{PackageVersion}.nupkg
+- **THEN** lib/netstandard2.1/NIF.NET.dll, README.md and LICENSE exist and are nonempty
+
+### Requirement: NIF-003 Handle untrusted text
+
+Both overloads SHALL require exactly nine characters and use invariant uppercase.
+
+#### Scenario: NIF-003-01 Reject malformed input without exceptions
+- **WHEN** input is null, empty, padded, truncated or contains separators, a newline or non-ASCII digits
+- **THEN** validation returns false without trimming or extracting a valid suffix
+
+#### Scenario: NIF-003-02 Preserve results across cultures
+- **WHEN** the current culture is tr-TR and the input is n0000005i
+- **THEN** both automatic and LegalPerson validation accept the lowercase control letter
+
+### Requirement: NIF-004 Check DNI letters
+
+A DNI SHALL contain eight ASCII digits followed by the letter at the zero-based
+index given by the number modulo 23 in TRWAGMYFPDXBNJZSQVHLCKE.
+
+#### Scenario: NIF-004-01 Cover every remainder and boundary
+- **WHEN** numbers 0 through 22 are padded to eight digits
+- **THEN** the matching letter passes and the next letter cyclically fails
+- **AND** 00000023T and 99999999R pass
+
+### Requirement: NIF-005 Check NIE prefixes
+
+A NIE SHALL use X, Y or Z followed by seven ASCII digits and a DNI control letter.
+The numeric equivalents of the prefixes are 0, 1 and 2 respectively.
+
+#### Scenario: NIF-005-01 Distinguish identical numeric bodies
+- **WHEN** the seven digits are 1234567
+- **THEN** X1234567L, Y1234567X and Z1234567R pass
+- **AND** X1234567X, Y1234567R and Z1234567L fail
+
+### Requirement: NIF-006 Check entity controls
+
+An entity identifier SHALL contain a supported prefix, seven ASCII digits and
+a control character. Double digits in positions 1, 3, 5 and 7 of the numeric
+body and sum the decimal digits of the products with the unchanged even positions.
+The control is the distance to the next multiple of ten, zero for an exact
+multiple. Its letter is indexed from zero in JABCDEFGHI.
+
+#### Scenario: NIF-006-01 Enforce the control representation for every prefix
+- **WHEN** the numeric body is 1234567 (control 4 or D) or 0000000 (0 or J)
+- **THEN** ABEH accept only the digit, PQRSWN only the letter and CDFGJUV either
+- **AND** 5 and E fail for body 1234567 regardless of prefix

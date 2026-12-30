@@ -1,0 +1,46 @@
+[paths]
+mappings = ["test-mappings.yaml"]
+
+[security]
+execution_mode = "local"
+allow_network = true
+
+[profiles.validation]
+selector = "validation"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build"]
+timeout_seconds = 120
+
+[profiles.package]
+selector = "package"
+command = ["python3", ".github/check_package.py"]
+timeout_seconds = 30
+
+[profiles.TypeSelection]
+selector = "TypeSelection"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.TypeSelection", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
+
+[profiles.IsValid_MalformedInput_ReturnsFalseForAllTypes]
+selector = "IsValid_MalformedInput_ReturnsFalseForAllTypes"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.IsValid_MalformedInput_ReturnsFalseForAllTypes", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
+
+[profiles.IsValid_LowercaseControlLetter_IsCultureIndependent]
+selector = "IsValid_LowercaseControlLetter_IsCultureIndependent"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.IsValid_LowercaseControlLetter_IsCultureIndependent", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
+
+[profiles.DniRemainders]
+selector = "DniRemainders"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.DniRemainders", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
+
+[profiles.NiePrefixes]
+selector = "NiePrefixes"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.NiePrefixes", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
+
+[profiles.EntityControls]
+selector = "EntityControls"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.EntityControls", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
