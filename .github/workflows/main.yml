@@ -1,6 +1,7 @@
 name: Verify main and publish VeriTrellis
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -13,7 +14,7 @@ jobs:
 
   publish-report:
     needs: build
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -28,6 +29,7 @@ jobs:
           name: verification
           path: verification
       - name: Publish the report for the current main revision
+        id: report
         working-directory: public
         run: |
           git fetch --depth=1 origin main
@@ -36,6 +38,10 @@ jobs:
             exit 0
           fi
           jq -e --arg sha "$GITHUB_SHA" '.revision == $sha' ../verification/gate.json
+          test -s ../verification/report.html
+          mkdir ../site
+          cp ../verification/report.html ../site/index.html
+          echo "current=true" >> "$GITHUB_OUTPUT"
           cp ../verification/{README.md,report.html} .
           cp ../verification/badges/{gate,requirements,criteria}.svg badges/
           git config user.name "github-actions[bot]"
@@ -44,3 +50,26 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Verify main at $GITHUB_SHA"
           git push origin HEAD:veritrellis
+      - name: Prepare interactive report for GitHub Pages
+        if: steps.report.outputs.current == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+    outputs:
+      current: ${{ steps.report.outputs.current }}
+
+  deploy-pages:
+    needs: publish-report
+    if: ${{ !cancelled() && needs.publish-report.result == 'success' && needs.publish-report.outputs.current == 'true' }}
+    runs-on: ubuntu-latest
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy interactive VeriTrellis report
+        id: deployment
+        uses: actions/deploy-pages@v4
