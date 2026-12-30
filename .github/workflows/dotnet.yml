@@ -3,9 +3,9 @@ name: CI and NuGet
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -26,6 +26,8 @@ jobs:
           dotnet restore
           dotnet build -c Release --no-restore
           dotnet pack NIF.NET -c Release --no-build -o artifacts
+      - name: Test release safeguards
+        run: python3 .github/test_release.py
       - name: Install VeriTrellis
         working-directory: ${{ runner.temp }}
         run: |
