@@ -63,3 +63,9 @@ requirements:
     criteria:
       - id: NIF-016-01
         tests: [ReferenceExamples]
+  - id: NIF-008
+    criteria:
+      - id: NIF-008-01
+        tests: [EntityPrefixSet]
+      - id: NIF-008-02
+        tests: [SpecialNumericScope]
