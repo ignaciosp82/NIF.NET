@@ -1,13 +1,13 @@
 # VeriTrellis report: NIF.NET
 
-- Revision: 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f
-- Requirements: 15 (FAILED 0, NEEDS_REVIEW 0, PARTIALLY_VERIFIED 0, VERIFIED 15)
-- Criteria: FAILED 0, PENDING 0, VERIFIED 17
-- Automated criteria with mapped tests: 17 of 17
+- Revision: a104f371ffc75a8b29332bf50210c78ec4518327
+- Requirements: 16 (FAILED 0, NEEDS_REVIEW 0, PARTIALLY_VERIFIED 0, VERIFIED 16)
+- Criteria: FAILED 0, PENDING 0, VERIFIED 19
+- Automated criteria with mapped tests: 19 of 19
 - Manual criteria: 0
-- Current test outcomes: ERROR 0, FAILED 0, PASSED 17, SKIPPED 0, TIMEOUT 0
-- Evidence records: 17 automated, 0 manual
-- Latest evidence: 2026-12-30T10:52:09.438Z
+- Current test outcomes: ERROR 0, FAILED 0, PASSED 19, SKIPPED 0, TIMEOUT 0
+- Evidence records: 19 automated, 0 manual
+- Latest evidence: 2026-12-30T11:05:22.797Z
 
 ## Requirements and evidence
 
@@ -27,7 +27,7 @@ VERIFIED · openspec/specs/nif/spec.md:13
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-1"></a>1 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | validation | validation | 2026-12-30T10:51:28.625Z | 2916 | 0 |
+| <a id="evidence-automated-1"></a>1 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | validation | validation | 2026-12-30T11:04:47.300Z | 4150 | 0 |
 
 #### NIF-001-02 Restrict validation to the requested type
 
@@ -39,7 +39,7 @@ VERIFIED · openspec/specs/nif/spec.md:17
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-2"></a>2 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | TypeSelection | TypeSelection | 2026-12-30T10:51:30.184Z | 1534 | 0 |
+| <a id="evidence-automated-2"></a>2 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | TypeSelection | TypeSelection | 2026-12-30T11:04:48.217Z | 898 | 0 |
 
 ### NIF-002 Package the library
 
@@ -57,7 +57,7 @@ VERIFIED · openspec/specs/nif/spec.md:26
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-3"></a>3 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | package | package | 2026-12-30T10:51:30.250Z | 34 | 0 |
+| <a id="evidence-automated-3"></a>3 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | package | package | 2026-12-30T11:04:48.258Z | 21 | 0 |
 
 ### NIF-003 Handle untrusted text
 
@@ -75,7 +75,7 @@ VERIFIED · openspec/specs/nif/spec.md:34
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-4"></a>4 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | IsValid&#95;MalformedInput&#95;ReturnsFalseForAllTypes | IsValid&#95;MalformedInput&#95;ReturnsFalseForAllTypes | 2026-12-30T10:51:31.790Z | 1516 | 0 |
+| <a id="evidence-automated-4"></a>4 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | IsValid&#95;MalformedInput&#95;ReturnsFalseForAllTypes | IsValid&#95;MalformedInput&#95;ReturnsFalseForAllTypes | 2026-12-30T11:04:49.187Z | 912 | 0 |
 
 #### NIF-003-02 Preserve results across cultures
 
@@ -87,7 +87,7 @@ VERIFIED · openspec/specs/nif/spec.md:38
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-5"></a>5 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | IsValid&#95;LowercaseControlLetter&#95;IsCultureIndependent | IsValid&#95;LowercaseControlLetter&#95;IsCultureIndependent | 2026-12-30T10:51:33.313Z | 1497 | 0 |
+| <a id="evidence-automated-5"></a>5 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | IsValid&#95;LowercaseControlLetter&#95;IsCultureIndependent | IsValid&#95;LowercaseControlLetter&#95;IsCultureIndependent | 2026-12-30T11:04:50.078Z | 874 | 0 |
 
 ### NIF-004 Check DNI letters
 
@@ -105,7 +105,7 @@ VERIFIED · openspec/specs/nif/spec.md:47
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-6"></a>6 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | DniRemainders | DniRemainders | 2026-12-30T10:51:34.857Z | 1520 | 0 |
+| <a id="evidence-automated-6"></a>6 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | DniRemainders | DniRemainders | 2026-12-30T11:04:50.980Z | 884 | 0 |
 
 ### NIF-005 Check NIE prefixes
 
@@ -123,7 +123,7 @@ VERIFIED · openspec/specs/nif/spec.md:57
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-7"></a>7 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | NiePrefixes | NiePrefixes | 2026-12-30T10:51:36.403Z | 1522 | 0 |
+| <a id="evidence-automated-7"></a>7 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | NiePrefixes | NiePrefixes | 2026-12-30T11:04:51.896Z | 899 | 0 |
 
 ### NIF-006 Check entity controls
 
@@ -141,7 +141,7 @@ VERIFIED · openspec/specs/nif/spec.md:70
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-8"></a>8 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | EntityControls | EntityControls | 2026-12-30T10:51:38.363Z | 1524 | 0 |
+| <a id="evidence-automated-8"></a>8 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | EntityControls | EntityControls | 2026-12-30T11:04:52.797Z | 875 | 0 |
 
 ### NIF-009 Reject mutated identifiers
 
@@ -159,7 +159,7 @@ VERIFIED · openspec/specs/nif/spec.md:79
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-9"></a>9 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | GeneratedIdentifiers | GeneratedIdentifiers | 2026-12-30T10:51:39.921Z | 1534 | 0 |
+| <a id="evidence-automated-9"></a>9 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | GeneratedIdentifiers | GeneratedIdentifiers | 2026-12-30T11:04:53.754Z | 940 | 0 |
 
 ### NIF-012 Share one validator
 
@@ -177,7 +177,7 @@ VERIFIED · openspec/specs/nif/spec.md:87
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-10"></a>10 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | ConcurrentCalls | ConcurrentCalls | 2026-12-30T10:51:41.443Z | 1496 | 0 |
+| <a id="evidence-automated-10"></a>10 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | ConcurrentCalls | ConcurrentCalls | 2026-12-30T11:04:54.644Z | 871 | 0 |
 
 ### NIF-013 Preserve the public interface
 
@@ -195,7 +195,7 @@ VERIFIED · openspec/specs/nif/spec.md:95
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-11"></a>11 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | PublicContract | PublicContract | 2026-12-30T10:51:42.965Z | 1498 | 0 |
+| <a id="evidence-automated-11"></a>11 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | PublicContract | PublicContract | 2026-12-30T11:04:55.541Z | 880 | 0 |
 
 ### NIF-014 Install the Release artifact
 
@@ -213,7 +213,7 @@ VERIFIED · openspec/specs/nif/spec.md:103
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-12"></a>12 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | consumer | consumer | 2026-12-30T10:51:50.690Z | 7694 | 0 |
+| <a id="evidence-automated-12"></a>12 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | consumer | consumer | 2026-12-30T11:05:04.163Z | 8601 | 0 |
 
 ### NIF-010 Support .NET 10 consumers
 
@@ -231,7 +231,7 @@ VERIFIED · openspec/specs/nif/spec.md:111
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-13"></a>13 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | net10 | net10 | 2026-12-30T10:51:59.301Z | 8578 | 0 |
+| <a id="evidence-automated-13"></a>13 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | net10 | net10 | 2026-12-30T11:05:14.824Z | 10638 | 0 |
 
 ### NIF-011 Measure validation costs
 
@@ -249,7 +249,7 @@ VERIFIED · openspec/specs/nif/spec.md:119
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-14"></a>14 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | benchmark | benchmark | 2026-12-30T10:52:01.687Z | 2354 | 0 |
+| <a id="evidence-automated-14"></a>14 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | benchmark | benchmark | 2026-12-30T11:05:16.263Z | 1416 | 0 |
 
 ### NIF-015 Compare published behavior
 
@@ -267,7 +267,7 @@ VERIFIED · openspec/specs/nif/spec.md:127
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-15"></a>15 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | regression | regression | 2026-12-30T10:52:06.353Z | 4634 | 0 |
+| <a id="evidence-automated-15"></a>15 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | regression | regression | 2026-12-30T11:05:19.080Z | 2796 | 0 |
 
 ### NIF-007 Recognize numeric K, L and M identifiers
 
@@ -285,17 +285,47 @@ VERIFIED · openspec/specs/nif/spec.md:135
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-16"></a>16 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | SpecialIdentifiers | SpecialIdentifiers | 2026-12-30T10:52:07.895Z | 1516 | 0 |
+| <a id="evidence-automated-16"></a>16 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | SpecialIdentifiers | SpecialIdentifiers | 2026-12-30T11:05:20.005Z | 908 | 0 |
 
-### NIF-016 Check external reference examples
+### NIF-008 Enforce the supported identifier structures
 
 VERIFIED · openspec/specs/nif/spec.md:139
 
-The validator SHALL reproduce the compact examples in the &#91;python-stdnum NIF documentation&#93;(https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/es/nif.py). This is an interoperability check. Regulatory review against RD 1065/2007 articles 19–20 and Orden EHA/451/2008 remains pending.
+The validator SHALL distinguish the entity prefix set from the numeric subset of special personal identifiers. The sources below describe structure. They do not establish the checksum algorithms or confirm issuance.  &#124; Reference &#124; Rule and implementation scope &#124; &#124; --- &#124; --- &#124; &#124; &#91;Orden EHA/451/2008, articles 2–5&#93;(https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580) · &#91;reviewed copy&#93;(https://github.com/leyabierta/leyes/blob/797f8a6889954ad3902acf0f6b41bc91c2b228ac/es/BOE-A-2008-3580.md) &#124; One prefix, seven digits and one control character. Article 3 lists Spanish entities, article 4 assigns N to foreign entities and article 5 assigns W to permanent establishments. &#124; &#124; &#91;RD 1065/2007, articles 19–20&#93;(https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984) · &#91;reviewed copy&#93;(https://github.com/leyabierta/leyes/blob/797f8a6889954ad3902acf0f6b41bc91c2b228ac/es/BOE-A-2007-15984.md) &#124; K and L under article 19 and M under article 20 allow seven alphanumeric characters and an alphabetic check character. Only numeric bodies have checksum support here. &#124;
+
+#### NIF-008-01 Classify every entity prefix
+
+VERIFIED · openspec/specs/nif/spec.md:150
+
+- &#42;&#42;WHEN&#42;&#42; each letter A through Z precedes 1234567 with control 4 or D - &#42;&#42;THEN&#42;&#42; only ABCDEFGHJPQRSUV, N and W accept at least one representation as LegalPerson - &#42;&#42;AND&#42;&#42; replacing any body digit with A fails for both representations
+
+- VERIFIED EntityPrefixSet
+
+| Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
+|---|---|---|---|---|---|---|---|---|
+| <a id="evidence-automated-17"></a>17 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | EntityPrefixSet | EntityPrefixSet | 2026-12-30T11:05:20.914Z | 892 | 0 |
+
+#### NIF-008-02 Limit special identifiers to supported checksums
+
+VERIFIED · openspec/specs/nif/spec.md:155
+
+- &#42;&#42;WHEN&#42;&#42; K, L or M precedes 1234567 - &#42;&#42;THEN&#42;&#42; L is accepted as the control and a numeric control is rejected - &#42;&#42;AND&#42;&#42; replacing any body digit with A returns false because that format is unsupported
+
+- VERIFIED SpecialNumericScope
+
+| Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
+|---|---|---|---|---|---|---|---|---|
+| <a id="evidence-automated-18"></a>18 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | SpecialNumericScope | SpecialNumericScope | 2026-12-30T11:05:21.821Z | 889 | 0 |
+
+### NIF-016 Check external reference examples
+
+VERIFIED · openspec/specs/nif/spec.md:160
+
+The validator SHALL reproduce the compact examples in the &#91;python-stdnum NIF documentation&#93;(https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/es/nif.py). This is an interoperability check.
 
 #### NIF-016-01 Check external reference examples
 
-VERIFIED · openspec/specs/nif/spec.md:143
+VERIFIED · openspec/specs/nif/spec.md:164
 
 - &#42;&#42;WHEN&#42;&#42; the documented DNI, NIE, entity and M identifiers are supplied without separators - &#42;&#42;THEN&#42;&#42; 54362315K, X5253868R, B64717838 and M1234567L pass while B64717839 fails
 
@@ -303,7 +333,7 @@ VERIFIED · openspec/specs/nif/spec.md:143
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-17"></a>17 | Current | PASSED | 63be9ba69aebcc2f6648f585bcbd5f54cd018e3f | ReferenceExamples | ReferenceExamples | 2026-12-30T10:52:09.438Z | 1518 | 0 |
+| <a id="evidence-automated-19"></a>19 | Current | PASSED | a104f371ffc75a8b29332bf50210c78ec4518327 | ReferenceExamples | ReferenceExamples | 2026-12-30T11:05:22.797Z | 959 | 0 |
 
 ## Regression comparison
 
