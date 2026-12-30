@@ -50,6 +50,11 @@ jobs:
           vt badges --policy release.toml --output artifacts/badges
           vt gate --policy release.toml --format json > artifacts/gate.json
           exit "$result"
+      - name: Test interactive report before deployment
+        run: |
+          npm install --prefix "$RUNNER_TEMP/report-test" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/report-test/node_modules"
+          node .github/test_report.cjs artifacts/report.html "$GITHUB_SHA"
       - name: Upload verification reports
         if: always()
         uses: actions/upload-artifact@v4
