@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriTrellis report · nif-report-main</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2256%22%20fill%3D%22%230b1437%22%2F%3E%3Cg%20transform%3D%22translate%280%20-6%29%22%3E%3Cpath%20d%3D%22M80%2076%20128%20168M176%2076%20128%20168%22%20stroke%3D%22%2331f9be%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%2331f9be%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2270%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%2270%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22178%22%20r%3D%2242%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M108%20179l14%2014%2027-28%22%20stroke%3D%22%230b1437%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+  :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1a1745; background: #f7f7fc; }
+  body { margin: 0; }
+  #full { max-width: 76rem; margin: auto; padding: clamp(1rem, 3vw, 3rem); }
+  #full header, #full section { background: white; border: 1px solid #e2e1f2; border-radius: .65rem; padding: clamp(1rem, 3vw, 1.75rem); margin-block: 0 1.25rem; }
+  h1, h2 { margin-top: 0; }
+  h3 { margin-bottom: .35rem; }
+  article + article { border-top: 1px solid #e2e1f2; margin-top: 1.25rem; padding-top: 1rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+  a { color: #087866; }
+  #full header { border-top: 4px solid #0b1437; }
+  .report-brand { display: flex; align-items: center; gap: .6rem; font-weight: 650; margin-bottom: .75rem; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .85rem 1.5rem; }
+  dt { font-weight: 650; }
+  dd { margin: .25rem 0 0; }
+  p, li, code, td { overflow-wrap: anywhere; }
+  .state { display: inline-block; font-weight: 650; color: #0b1437; background: #ecebf8; padding: .18rem .5rem; border-radius: .3rem; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin-block: .65rem 1rem; }
+  caption, th, td { text-align: left; }
+  caption { font-weight: 650; margin-bottom: .35rem; }
+  th, td { padding: .55rem; border-bottom: 1px solid #e2e1f2; vertical-align: top; }
+  th { background: #f1f0fa; }
+  .description { white-space: pre-wrap; }
+  .trend-chart { display: block; width: 100%; height: auto; max-height: 22rem; }
+  .trend-figure { margin: 0 0 .5rem; }
+  #trendBox { margin-bottom: 28px; }
+  #trendBox h3 { margin-bottom: 10px; }
+  .trend-note { font-size: 13px; color: #55587a; margin: .5rem 0 0; }
+  .trend-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .85rem; color: #55587a; margin-top: .4rem; }
+  .trend-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .trend-legend i { display: inline-block; width: 1.1rem; height: .25rem; border-radius: .2rem; }
+  .trend-legend i.gap { height: .8rem; width: .8rem; background: #6b728024; border: 1px solid #6b728066; }
+  .trend-legend .regression { color: #c53030; }
+  .trend-legend .recovery { color: #11a389; }
+  @media print { :root { background: white; } main { max-width: none; padding: 0; } nav { display: none; } }
+</style>
+<style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  /* Brand tokens: keep in step with docs/style-guide.md. */
+  background: #f7f7fc;
+  color: #1a1745;
+  font:
+    14px/1.5 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  --night: #0b1437;
+  --mint-bright: #31f9be;
+  --line: #e2e1f2;
+  --muted: #55587a;
+  --green: #087866;
+  --mint: #11a389;
+  --gold: #efa938;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button,
+input,
+select {
+  border: 1px solid #d5dee6;
+  border-radius: 8px;
+  background: white;
+  padding: 9px 13px;
+}
+button:hover,
+select:hover {
+  border-color: var(--mint);
+}
+a {
+  color: var(--green);
+}
+.wrap {
+  width: min(1200px, 93%);
+  margin: auto;
+}
+#dashboard header {
+  background: var(--night);
+  color: white;
+}
+.flex,
+nav,
+.tools,
+.row,
+.pill,
+.brand,
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.7px;
+  gap: 9px;
+}
+.top {
+  min-height: 70px;
+  gap: 46px;
+}
+#dashboard nav button {
+  background: none;
+  color: #c1cedc;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 24px 12px 21px;
+  font-weight: 550;
+}
+#dashboard nav button[aria-current="true"],
+#dashboard nav button:hover {
+  border-color: var(--mint-bright);
+  color: white;
+}
+.right {
+  margin-left: auto;
+}
+.top a {
+  color: #d1dfec;
+  text-decoration: none;
+}
+.head {
+  justify-content: space-between;
+  margin: 32px 0 23px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  line-height: 1.25;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+h3 {
+  font-size: 15px;
+}
+p,
+small,
+.muted {
+  color: var(--muted);
+}
+small {
+  font-size: 12px;
+}
+.meta {
+  margin-top: 9px;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+code,
+.id {
+  font:
+    13px Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+code {
+  background: #ecebf8;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.primary {
+  background: #087866;
+  color: white;
+  border: 1px solid #087866;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.primary:hover {
+  background: #055d50;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr 1fr;
+  gap: 17px;
+  margin-bottom: 28px;
+}
+.box,
+.sheet {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 2px 3px #16283a04;
+}
+.box {
+  padding: 21px 23px;
+}
+.box h3 {
+  margin-bottom: 17px;
+}
+.ring {
+  width: 125px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.hole {
+  background: white;
+  border-radius: 50%;
+  width: 79%;
+  height: 79%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.big {
+  font-size: 29px;
+  font-weight: 650;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+.legend {
+  flex: 1;
+  min-width: 0;
+}
+.legend button,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  border-radius: 5px;
+  padding: 6px 3px;
+  font-size: 13px;
+}
+.legend button:hover {
+  background: #eef6f5;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color);
+  flex: none;
+}
+.legend b,
+.line b {
+  margin-left: auto;
+  font-size: 14px;
+}
+.bar {
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  margin: 11px 0 8px;
+  background: #e8edf2;
+}
+.bar i {
+  background: var(--color);
+}
+.line {
+  padding: 2px 0;
+}
+.action button {
+  padding: 11px 2px;
+  border-radius: 0;
+  border-bottom: 1px solid #edf0f3;
+}
+.action button:last-child {
+  border: 0;
+}
+.action button:after {
+  content: "›";
+  font-size: 20px;
+  line-height: 1;
+  color: #77869b;
+}
+.action h3 {
+  margin-bottom: 8px;
+}
+.pill {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #edf1f6;
+  color: #4f6073;
+  border-radius: 20px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.ok {
+  background: #def6ed;
+  color: #066951;
+}
+.warn {
+  background: #fff1d7;
+  color: #945009;
+}
+.bad {
+  background: #ffe5e8;
+  color: #ad3443;
+}
+.sheet {
+  overflow: hidden;
+}
+.tools {
+  flex-wrap: wrap;
+  padding: 16px 21px;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+}
+.tools label {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+.tools svg {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #66758a;
+}
+input {
+  width: 100%;
+  padding-left: 38px;
+}
+select {
+  max-width: 100%;
+  min-width: 145px;
+}
+.link {
+  border: 0;
+  padding: 6px;
+  background: none;
+  color: var(--green);
+  font-weight: 600;
+}
+.row {
+  display: grid;
+  grid-template-columns: 130px 1fr 195px 145px 22px;
+  gap: 10px;
+  padding: 16px 22px;
+  border-top: 1px solid #e8ecf1;
+}
+.labels {
+  background: #f7f9fb;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  font-weight: 650;
+  text-transform: uppercase;
+  padding-block: 10px;
+}
+.row .id {
+  color: #226380;
+  font-weight: 600;
+}
+.row small {
+  display: block;
+  margin-top: 3px;
+}
+.title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover,
+details[open] summary {
+  background: #f4fbfa;
+}
+summary:after {
+  content: "⌄";
+  color: #60748a;
+  font-size: 18px;
+  text-align: center;
+}
+details[open] summary:after {
+  transform: rotate(180deg);
+}
+.detail {
+  margin: 0 22px 18px;
+  padding: 18px 22px;
+  background: #f7f9fb;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.detail p {
+  margin: 6px 0;
+}
+.detail h3 {
+  margin-top: 13px;
+}
+.detail code {
+  display: inline-block;
+  max-width: 100%;
+}
+.section {
+  padding: 19px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.foot {
+  padding: 22px 0 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pilot {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 17px 0 24px;
+}
+.pilot p {
+  margin-top: 10px;
+}
+.notice {
+  background: #e8eef5;
+  padding: 13px 17px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+.pilot .line {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.hide,
+[hidden] {
+  display: none !important;
+}
+.tools input:focus,
+button:focus-visible,
+summary:focus-visible,
+select:focus {
+  outline: 2px solid #138c80;
+  outline-offset: 1px;
+}
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .action {
+    grid-column: span 2;
+  }
+  .row {
+    grid-template-columns: 110px 1fr 140px 115px 20px;
+  }
+  .top {
+    gap: 15px;
+  }
+  .top a {
+    display: none;
+  }
+}
+@media (max-width: 730px) {
+  .top,
+  .head {
+    flex-wrap: wrap;
+  }
+  .top {
+    padding-top: 15px;
+    gap: 3px;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  #dashboard nav button {
+    padding: 13px 3px;
+    font-size: 13px;
+  }
+  .head {
+    margin: 18px 0;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .cards,
+  .pilot {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .action {
+    grid-column: auto;
+  }
+  .box {
+    padding: 16px;
+  }
+  .row {
+    grid-template-columns: 1fr auto 16px;
+    padding: 14px;
+  }
+  .row .title {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .row .sub {
+    grid-row: 3;
+    grid-column: 1/-1;
+  }
+  .labels {
+    display: none;
+  }
+  .tools,
+  .section {
+    padding: 13px;
+    flex-wrap: wrap;
+  }
+  .tools select {
+    width: 100%;
+  }
+  .section .right {
+    margin: 0;
+  }
+  .foot {
+    flex-wrap: wrap;
+  }
+  .ring {
+    width: 105px;
+  }
+  .meta {
+    gap: 6px;
+  }
+  .detail {
+    margin: 0 8px 10px;
+    padding: 10px;
+  }
+}
+@media print {
+  #dashboard header,
+  .tools,
+  button,
+  .foot {
+    display: none !important;
+  }
+  .box,
+  details {
+    break-inside: avoid;
+  }
+  body {
+    background: white;
+    print-color-adjust: exact;
+  }
+  .wrap {
+    width: 100%;
+  }
+}
+select {
+  appearance: none;
+  padding-right: 40px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #526378 50%),
+    linear-gradient(135deg, #526378 50%, transparent 50%);
+  background-size: 5px 5px;
+  background-position:
+    right 19px center,
+    right 14px center;
+  background-repeat: no-repeat;
+}
+@media (forced-colors: active) {
+  select {
+    appearance: auto;
+  }
+}
+.detail p {
+  white-space: pre-wrap;
+}
+.row > * {
+  min-width: 0;
+}
+.top {
+  flex-wrap: wrap;
+}
+#full {
+  overflow-wrap: anywhere;
+}
+#dashboard .meta {
+  overflow-wrap: anywhere;
+}
+#fullButton {
+  background: transparent;
+  color: white;
+  border-color: #63758a;
+}
+@media (max-width: 730px) {
+  #fullButton {
+    order: 0;
+    font-size: 12px;
+    padding: 6px;
+  }
+  #dashboard nav {
+    order: 1;
+  }
+}
+
+.coverage { margin: 0 0 24px; }
+.support-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 16px; }
+.support { display: flex; gap: 16px; align-items: center; font-weight: 600; }
+.support strong { font-size: 28px; color: var(--green); font-variant-numeric: tabular-nums; }
+.support small { display: block; font-weight: 400; }
+.coverage p, .support small { color: var(--muted); font-size: 13px; }
+.distribution { flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
+.distribution button { font-size: 13px; padding: 5px 10px; }
+.tools.facets { padding-top: 0; border-top: none; }
+.facets select { flex: 1 1 175px; min-width: 0; }
+</style>
+</head>
+<body>
+<div id="dashboard" lang="es" hidden>
+<header><div class="wrap flex top"><div class="brand"><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#0b1437"/><g transform="translate(0 -6)"><path d="M80 76 128 168M176 76 128 168" stroke="#31f9be" stroke-width="18" stroke-linecap="round"/><g fill="#31f9be"><circle cx="80" cy="70" r="22"/><circle cx="176" cy="70" r="22"/><circle cx="128" cy="178" r="42"/></g><path d="M108 179l14 14 27-28" stroke="#0b1437" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>VeriTrellis</div><nav id="nav"></nav><button class="right" id="fullButton">Informe completo ↗</button></div></header>
+<main class="wrap"><div class="head"><div><h1 id="heading"></h1><div class="meta flex">nif-report-main <code>366db0b43b27</code> 2026-12-30T10:42:32.906Z</div></div><div class="flex"><button id="json">JSON</button><button id="csv" class="primary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Exportar CSV</button></div></div>
+<div id="dash"></div>
+
+<div id="sheet" class="sheet"><div class="section"><h2 id="caption"></h2><span class="pill" id="count" aria-live="polite"></span><button class="link right" id="expand">Desplegar todo</button></div>
+<div class="tools"><label><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" aria-label="Buscar" placeholder="Buscar ID, texto, archivo o prueba…"></label><select aria-label="Estado" id="state"></select><select id="source" aria-label="Especificación"></select><select id="kind" aria-label="Evidencia"></select><button id="clear" class="link">Limpiar</button></div><div class="tools facets"><select id="evidence_type" aria-label="Tipo"></select><select id="origin" aria-label="Origen"></select><select id="method" aria-label="Método"></select><select id="freshness" aria-label="Vigencia"></select></div><div id="rows"></div></div>
+<div class="foot">Base · 7cd7153eb776eb84b92216559c07561c340b4e44</div></main>
+</div>
+<main id="full">
+<button id="back" hidden>← Volver al resumen</button>
+<header>
+  <div class="report-brand"><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#0b1437"/><g transform="translate(0 -6)"><path d="M80 76 128 168M176 76 128 168" stroke="#31f9be" stroke-width="18" stroke-linecap="round"/><g fill="#31f9be"><circle cx="80" cy="70" r="22"/><circle cx="176" cy="70" r="22"/><circle cx="128" cy="178" r="42"/></g><path d="M108 179l14 14 27-28" stroke="#0b1437" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>VeriTrellis</div>
+  <h1>VeriTrellis report · nif-report-main</h1>
+  <p>Revision <code>366db0b43b27120a1a6980974896f6721d6c0df4</code></p>
+  
+  <nav aria-label="Report sections">
+    <a href="#summary">Summary</a>
+    <a href="#evolution">Verification evolution</a>
+    
+    <a href="#requirements">Requirements and evidence</a>
+    <a href="#comparison">Regression comparison</a>
+    
+  </nav>
+</header>
+<section id="summary">
+  <h2>Summary</h2>
+  <dl>
+    <div><dt>Requirements</dt><dd>10 (FAILED 0, NEEDS_REVIEW 0, PARTIALLY_VERIFIED 0, VERIFIED 10)</dd></div>
+    <div><dt>Criteria</dt><dd>FAILED 0, PENDING 0, VERIFIED 12</dd></div>
+    <div><dt>Automated criteria with mapped tests</dt><dd>12 of 12</dd></div>
+    <div><dt>Manual criteria</dt><dd>0</dd></div>
+    <div><dt>Current test outcomes</dt><dd>ERROR 0, FAILED 0, PASSED 12, SKIPPED 0, TIMEOUT 0</dd></div>
+    <div><dt>Evidence records</dt><dd>12 automated, 0 manual</dd></div>
+    <div><dt>Latest evidence</dt><dd>2026-12-30T10:42:32.906Z</dd></div>
+  </dl>
+</section>
+
+<section id="evolution">
+  <h2>Verification evolution</h2>
+  <p>Base <code>7cd7153eb776eb84b92216559c07561c340b4e44</code> · Head <code>366db0b43b27120a1a6980974896f6721d6c0df4</code></p>
+  <p>MISSING_EVIDENCE 12</p>
+  
+  <article>
+    <h3>NIF-001 Select the identifier type</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-001-01</td><td>automated</td><td><code>validation</code></td><td>validation</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-1">PASSED #1</a></td><td>The base revision has no evidence.</td></tr><tr><td>NIF-001-02</td><td>automated</td><td><code>TypeSelection</code></td><td>TypeSelection</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-2">PASSED #2</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-002 Package the library</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-002-01</td><td>automated</td><td><code>package</code></td><td>package</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-3">PASSED #3</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-003 Handle untrusted text</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-003-01</td><td>automated</td><td><code>IsValid_MalformedInput_ReturnsFalseForAllTypes</code></td><td>IsValid_MalformedInput_ReturnsFalseForAllTypes</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-4">PASSED #4</a></td><td>The base revision has no evidence.</td></tr><tr><td>NIF-003-02</td><td>automated</td><td><code>IsValid_LowercaseControlLetter_IsCultureIndependent</code></td><td>IsValid_LowercaseControlLetter_IsCultureIndependent</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-5">PASSED #5</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-004 Check DNI letters</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-004-01</td><td>automated</td><td><code>DniRemainders</code></td><td>DniRemainders</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-6">PASSED #6</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-005 Check NIE prefixes</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-005-01</td><td>automated</td><td><code>NiePrefixes</code></td><td>NiePrefixes</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-7">PASSED #7</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-006 Check entity controls</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-006-01</td><td>automated</td><td><code>EntityControls</code></td><td>EntityControls</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-8">PASSED #8</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-009 Reject mutated identifiers</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-009-01</td><td>automated</td><td><code>GeneratedIdentifiers</code></td><td>GeneratedIdentifiers</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-9">PASSED #9</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-012 Share one validator</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-012-01</td><td>automated</td><td><code>ConcurrentCalls</code></td><td>ConcurrentCalls</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-10">PASSED #10</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-013 Preserve the public interface</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-013-01</td><td>automated</td><td><code>PublicContract</code></td><td>PublicContract</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-11">PASSED #11</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+  <article>
+    <h3>NIF-014 Install the Release artifact</h3>
+    <div class="table"><table>
+      <thead><tr><th>Criterion</th><th>Kind</th><th>Check</th><th>Profile</th><th>Change</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+      <tbody><tr><td>NIF-014-01</td><td>automated</td><td><code>consumer</code></td><td>consumer</td><td>MISSING_EVIDENCE</td><td>—</td><td><a href="#evidence-automated-12">PASSED #12</a></td><td>The base revision has no evidence.</td></tr></tbody>
+    </table></div>
+  </article>
+  
+</section>
+
+
+<section id="requirements">
+  <h2>Requirements and evidence</h2>
+  
+  <article>
+    <h3>NIF-001 Select the identifier type</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:9</code></p>
+    <p class="description">IsValid SHALL accept a supported identifier automatically or when its type matches.</p>
+    
+    
+
+
+    
+    <h4>NIF-001-01 Automatic detection</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:13</code></p>
+    
+
+
+    <p class="description">- **WHEN** callers omit the type for 12345678Z, X1234567L or A87692000
+- **THEN** all three return true</p>
+    
+    
+    <ul><li>VERIFIED <code>validation</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-1"><td>1</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>validation</code></td><td>validation</td><td>2026-12-30T10:42:19.715Z</td><td>1326</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+    <h4>NIF-001-02 Restrict validation to the requested type</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:17</code></p>
+    
+
+
+    <p class="description">- **WHEN** the same inputs are checked against each NIFType
+- **THEN** only NaturalPerson, Foreigner and LegalPerson respectively return true
+- **AND** an undefined type such as 999 returns false</p>
+    
+    
+    <ul><li>VERIFIED <code>TypeSelection</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-2"><td>2</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>TypeSelection</code></td><td>TypeSelection</td><td>2026-12-30T10:42:21.012Z</td><td>1272</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-002 Package the library</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:22</code></p>
+    <p class="description">The Release package SHALL provide the declared library and documentation.</p>
+    
+    
+
+
+    
+    <h4>NIF-002-01 Inspect the package</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:26</code></p>
+    
+
+
+    <p class="description">- **WHEN** CI opens artifacts/NIF.NET.{PackageVersion}.nupkg
+- **THEN** lib/netstandard2.1/NIF.NET.dll, README.md and LICENSE exist and are nonempty</p>
+    
+    
+    <ul><li>VERIFIED <code>package</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-3"><td>3</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>package</code></td><td>package</td><td>2026-12-30T10:42:21.084Z</td><td>26</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-003 Handle untrusted text</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:30</code></p>
+    <p class="description">Both overloads SHALL require exactly nine characters and use invariant uppercase.</p>
+    
+    
+
+
+    
+    <h4>NIF-003-01 Reject malformed input without exceptions</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:34</code></p>
+    
+
+
+    <p class="description">- **WHEN** input is null, empty, padded, truncated or contains separators, a newline or non-ASCII digits
+- **THEN** validation returns false without trimming or extracting a valid suffix</p>
+    
+    
+    <ul><li>VERIFIED <code>IsValid_MalformedInput_ReturnsFalseForAllTypes</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-4"><td>4</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>IsValid_MalformedInput_ReturnsFalseForAllTypes</code></td><td>IsValid_MalformedInput_ReturnsFalseForAllTypes</td><td>2026-12-30T10:42:22.268Z</td><td>1161</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+    <h4>NIF-003-02 Preserve results across cultures</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:38</code></p>
+    
+
+
+    <p class="description">- **WHEN** the current culture is tr-TR and the input is n0000005i
+- **THEN** both automatic and LegalPerson validation accept the lowercase control letter</p>
+    
+    
+    <ul><li>VERIFIED <code>IsValid_LowercaseControlLetter_IsCultureIndependent</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-5"><td>5</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>IsValid_LowercaseControlLetter_IsCultureIndependent</code></td><td>IsValid_LowercaseControlLetter_IsCultureIndependent</td><td>2026-12-30T10:42:23.482Z</td><td>1190</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-004 Check DNI letters</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:42</code></p>
+    <p class="description">A DNI SHALL contain eight ASCII digits followed by the letter at the zero-based
+index given by the number modulo 23 in TRWAGMYFPDXBNJZSQVHLCKE.</p>
+    
+    
+
+
+    
+    <h4>NIF-004-01 Cover every remainder and boundary</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:47</code></p>
+    
+
+
+    <p class="description">- **WHEN** numbers 0 through 22 are padded to eight digits
+- **THEN** the matching letter passes and the next letter cyclically fails
+- **AND** 00000023T and 99999999R pass</p>
+    
+    
+    <ul><li>VERIFIED <code>DniRemainders</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-6"><td>6</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>DniRemainders</code></td><td>DniRemainders</td><td>2026-12-30T10:42:24.758Z</td><td>1255</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-005 Check NIE prefixes</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:52</code></p>
+    <p class="description">A NIE SHALL use X, Y or Z followed by seven ASCII digits and a DNI control letter.
+The numeric equivalents of the prefixes are 0, 1 and 2 respectively.</p>
+    
+    
+
+
+    
+    <h4>NIF-005-01 Distinguish identical numeric bodies</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:57</code></p>
+    
+
+
+    <p class="description">- **WHEN** the seven digits are 1234567
+- **THEN** X1234567L, Y1234567X and Z1234567R pass
+- **AND** X1234567X, Y1234567R and Z1234567L fail</p>
+    
+    
+    <ul><li>VERIFIED <code>NiePrefixes</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-7"><td>7</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>NiePrefixes</code></td><td>NiePrefixes</td><td>2026-12-30T10:42:25.975Z</td><td>1193</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-006 Check entity controls</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:62</code></p>
+    <p class="description">An entity identifier SHALL contain a supported prefix, seven ASCII digits and
+a control character. Double digits in positions 1, 3, 5 and 7 of the numeric
+body and sum the decimal digits of the products with the unchanged even positions.
+The control is the distance to the next multiple of ten, zero for an exact
+multiple. Its letter is indexed from zero in JABCDEFGHI.</p>
+    
+    
+
+
+    
+    <h4>NIF-006-01 Enforce the control representation for every prefix</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:70</code></p>
+    
+
+
+    <p class="description">- **WHEN** the numeric body is 1234567 (control 4 or D) or 0000000 (0 or J)
+- **THEN** ABEH accept only the digit, PQRSWN only the letter and CDFGJUV either
+- **AND** 5 and E fail for body 1234567 regardless of prefix</p>
+    
+    
+    <ul><li>VERIFIED <code>EntityControls</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-8"><td>8</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>EntityControls</code></td><td>EntityControls</td><td>2026-12-30T10:42:27.186Z</td><td>1190</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-009 Reject mutated identifiers</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:75</code></p>
+    <p class="description">The validator SHALL distinguish generated DNI values from corrupted inputs.</p>
+    
+    
+
+
+    
+    <h4>NIF-009-01 Reject mutated identifiers</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:79</code></p>
+    
+
+
+    <p class="description">- **WHEN** 1,000 eight-digit bodies are generated with seed 102
+- **THEN** the correct letter passes, while a shifted letter and a non-ASCII substitution fail</p>
+    
+    
+    <ul><li>VERIFIED <code>GeneratedIdentifiers</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-9"><td>9</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>GeneratedIdentifiers</code></td><td>GeneratedIdentifiers</td><td>2026-12-30T10:42:28.474Z</td><td>1267</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-012 Share one validator</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:83</code></p>
+    <p class="description">A validator instance SHALL produce consistent results across callers.</p>
+    
+    
+
+
+    
+    <h4>NIF-012-01 Share one validator</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:87</code></p>
+    
+
+
+    <p class="description">- **WHEN** 6,000 parallel iterations mix valid and invalid DNI, NIE and entity identifiers
+- **THEN** both overloads return the expected result for every iteration</p>
+    
+    
+    <ul><li>VERIFIED <code>ConcurrentCalls</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-10"><td>10</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>ConcurrentCalls</code></td><td>ConcurrentCalls</td><td>2026-12-30T10:42:29.746Z</td><td>1249</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-013 Preserve the public interface</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:91</code></p>
+    <p class="description">INIFValidator SHALL retain both Boolean overloads and stable type values.</p>
+    
+    
+
+
+    
+    <h4>NIF-013-01 Preserve the public interface</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:95</code></p>
+    
+
+
+    <p class="description">- **WHEN** a caller binds both overloads to delegates
+- **THEN** both accept a valid DNI and NaturalPerson, LegalPerson and Foreigner retain values 0, 1 and 2</p>
+    
+    
+    <ul><li>VERIFIED <code>PublicContract</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-11"><td>11</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>PublicContract</code></td><td>PublicContract</td><td>2026-12-30T10:42:30.923Z</td><td>1155</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+  <article>
+    <h3>NIF-014 Install the Release artifact</h3>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:99</code></p>
+    <p class="description">A .NET 8 application SHALL consume the exact package version using only the local feed.</p>
+    
+    
+
+
+    
+    <h4>NIF-014-01 Install the Release artifact</h4>
+    <p><span class="state">VERIFIED</span> <code>openspec/specs/nif/spec.md:103</code></p>
+    
+
+
+    <p class="description">- **WHEN** a consumer restores with an empty package cache and no project reference
+- **THEN** it builds and runs, accepts one example per type and rejects an overlong DNI</p>
+    
+    
+    <ul><li>VERIFIED <code>consumer</code></li></ul>
+    
+    <div class="table"><table>
+      <caption>Automated evidence</caption>
+      <thead><tr><th>Evidence</th><th>Context</th><th>Result</th><th>Classification</th><th>Revision</th><th>Selector</th><th>Profile</th><th>Recorded</th><th>Duration (ms)</th><th>Exit code</th></tr></thead>
+      <tbody><tr id="evidence-automated-12"><td>12</td><td>Current</td><td>PASSED</td><td>unclassified · local · direct · current</td><td><code>366db0b43b27120a1a6980974896f6721d6c0df4</code></td><td><code>consumer</code></td><td>consumer</td><td>2026-12-30T10:42:32.906Z</td><td>1937</td><td>0</td></tr></tbody>
+    </table></div>
+    
+    
+    
+    
+  </article>
+  
+</section>
+<section id="comparison">
+  <h2>Regression comparison</h2>
+  
+    
+  <p>Base <code>7cd7153eb776eb84b92216559c07561c340b4e44</code> · Head <code>366db0b43b27120a1a6980974896f6721d6c0df4</code></p>
+  <dl>
+    <div><dt>Confirmed regressions</dt><dd>0</dd></div>
+    <div><dt>Blocked checks</dt><dd>0</dd></div>
+  </dl>
+  
+  
+  <ul>
+    <li>Changed file: M <code>README.md</code></li>
+    <li>Unknown impact: <code>README.md</code></li>
+    
+    
+  </ul>
+  <div class="table"><table>
+    <caption>Compared checks</caption>
+    <thead><tr><th>Requirement</th><th>Criterion</th><th>Check</th><th>Profile</th><th>State</th><th>Base evidence</th><th>Head evidence</th><th>Reason</th></tr></thead>
+    <tbody><tr><td>NIF-001</td><td>NIF-001-01</td><td><code>validation</code></td><td>validation</td><td>PASSED</td><td>—</td><td>1</td><td></td></tr><tr><td>NIF-001</td><td>NIF-001-02</td><td><code>TypeSelection</code></td><td>TypeSelection</td><td>PASSED</td><td>—</td><td>2</td><td></td></tr><tr><td>NIF-002</td><td>NIF-002-01</td><td><code>package</code></td><td>package</td><td>PASSED</td><td>—</td><td>3</td><td></td></tr><tr><td>NIF-003</td><td>NIF-003-01</td><td><code>IsValid_MalformedInput_ReturnsFalseForAllTypes</code></td><td>IsValid_MalformedInput_ReturnsFalseForAllTypes</td><td>PASSED</td><td>—</td><td>4</td><td></td></tr><tr><td>NIF-003</td><td>NIF-003-02</td><td><code>IsValid_LowercaseControlLetter_IsCultureIndependent</code></td><td>IsValid_LowercaseControlLetter_IsCultureIndependent</td><td>PASSED</td><td>—</td><td>5</td><td></td></tr><tr><td>NIF-004</td><td>NIF-004-01</td><td><code>DniRemainders</code></td><td>DniRemainders</td><td>PASSED</td><td>—</td><td>6</td><td></td></tr><tr><td>NIF-005</td><td>NIF-005-01</td><td><code>NiePrefixes</code></td><td>NiePrefixes</td><td>PASSED</td><td>—</td><td>7</td><td></td></tr><tr><td>NIF-006</td><td>NIF-006-01</td><td><code>EntityControls</code></td><td>EntityControls</td><td>PASSED</td><td>—</td><td>8</td><td></td></tr><tr><td>NIF-009</td><td>NIF-009-01</td><td><code>GeneratedIdentifiers</code></td><td>GeneratedIdentifiers</td><td>PASSED</td><td>—</td><td>9</td><td></td></tr><tr><td>NIF-012</td><td>NIF-012-01</td><td><code>ConcurrentCalls</code></td><td>ConcurrentCalls</td><td>PASSED</td><td>—</td><td>10</td><td></td></tr><tr><td>NIF-013</td><td>NIF-013-01</td><td><code>PublicContract</code></td><td>PublicContract</td><td>PASSED</td><td>—</td><td>11</td><td></td></tr><tr><td>NIF-014</td><td>NIF-014-01</td><td><code>consumer</code></td><td>consumer</td><td>PASSED</td><td>—</td><td>12</td><td></td></tr></tbody>
+  </table></div>
+  
+</section>
+
+</main>
+<script type="application/json" id="data">{"project":"nif-report-main","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","summary":{"direct_test_criteria":0,"mixed_support_criteria":0,"external_or_manual_criteria":0,"current_evidence_types":{"unclassified":12},"requirement_states":{"FAILED":0,"NEEDS_REVIEW":0,"PARTIALLY_VERIFIED":0,"VERIFIED":10},"criterion_states":{"FAILED":0,"PENDING":0,"VERIFIED":12},"automated_criteria":12,"mapped_criteria":12,"manual_criteria":0,"current_test_outcomes":{"ERROR":0,"FAILED":0,"PASSED":12,"SKIPPED":0,"TIMEOUT":0},"automated_evidence":12,"manual_evidence":0,"last_evidence":"2026-12-30T10:42:32.906Z","confirmed_regressions":0,"blocked_checks":0,"dependency_scans":{"lockfiles":0,"modules":0,"compliant":0,"violating":0,"incomplete":0,"violations":0},"mutation_scores":{"targets":0,"passing":0,"failing":0,"incomplete":0,"killed":0,"survived":0,"score":null}},"requirements":[{"body":"IsValid SHALL accept a supported identifier automatically or when its type matches.","id":"NIF-001","title":"Select the identifier type","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":9,"criteria":[{"id":"NIF-001-01","title":"Automatic detection","state":"VERIFIED","checks":[{"selector":"validation","state":"VERIFIED","evidence":[{"id":1,"profile":"validation","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** callers omit the type for 12345678Z, X1234567L or A87692000\n- **THEN** all three return true","line":13,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":1,"anchor":"evidence-automated-1","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"validation","profile":"validation","recorded_at":"2026-12-30T10:42:19.715Z","duration_ms":1326,"exit_code":0,"current":true}],"manual_history":[]},{"id":"NIF-001-02","title":"Restrict validation to the requested type","state":"VERIFIED","checks":[{"selector":"TypeSelection","state":"VERIFIED","evidence":[{"id":2,"profile":"TypeSelection","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** the same inputs are checked against each NIFType\n- **THEN** only NaturalPerson, Foreigner and LegalPerson respectively return true\n- **AND** an undefined type such as 999 returns false","line":17,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":2,"anchor":"evidence-automated-2","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"TypeSelection","profile":"TypeSelection","recorded_at":"2026-12-30T10:42:21.012Z","duration_ms":1272,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"The Release package SHALL provide the declared library and documentation.","id":"NIF-002","title":"Package the library","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":22,"criteria":[{"id":"NIF-002-01","title":"Inspect the package","state":"VERIFIED","checks":[{"selector":"package","state":"VERIFIED","evidence":[{"id":3,"profile":"package","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** CI opens artifacts/NIF.NET.{PackageVersion}.nupkg\n- **THEN** lib/netstandard2.1/NIF.NET.dll, README.md and LICENSE exist and are nonempty","line":26,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":3,"anchor":"evidence-automated-3","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"package","profile":"package","recorded_at":"2026-12-30T10:42:21.084Z","duration_ms":26,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"Both overloads SHALL require exactly nine characters and use invariant uppercase.","id":"NIF-003","title":"Handle untrusted text","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":30,"criteria":[{"id":"NIF-003-01","title":"Reject malformed input without exceptions","state":"VERIFIED","checks":[{"selector":"IsValid_MalformedInput_ReturnsFalseForAllTypes","state":"VERIFIED","evidence":[{"id":4,"profile":"IsValid_MalformedInput_ReturnsFalseForAllTypes","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** input is null, empty, padded, truncated or contains separators, a newline or non-ASCII digits\n- **THEN** validation returns false without trimming or extracting a valid suffix","line":34,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":4,"anchor":"evidence-automated-4","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"IsValid_MalformedInput_ReturnsFalseForAllTypes","profile":"IsValid_MalformedInput_ReturnsFalseForAllTypes","recorded_at":"2026-12-30T10:42:22.268Z","duration_ms":1161,"exit_code":0,"current":true}],"manual_history":[]},{"id":"NIF-003-02","title":"Preserve results across cultures","state":"VERIFIED","checks":[{"selector":"IsValid_LowercaseControlLetter_IsCultureIndependent","state":"VERIFIED","evidence":[{"id":5,"profile":"IsValid_LowercaseControlLetter_IsCultureIndependent","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** the current culture is tr-TR and the input is n0000005i\n- **THEN** both automatic and LegalPerson validation accept the lowercase control letter","line":38,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":5,"anchor":"evidence-automated-5","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"IsValid_LowercaseControlLetter_IsCultureIndependent","profile":"IsValid_LowercaseControlLetter_IsCultureIndependent","recorded_at":"2026-12-30T10:42:23.482Z","duration_ms":1190,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"A DNI SHALL contain eight ASCII digits followed by the letter at the zero-based\nindex given by the number modulo 23 in TRWAGMYFPDXBNJZSQVHLCKE.","id":"NIF-004","title":"Check DNI letters","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":42,"criteria":[{"id":"NIF-004-01","title":"Cover every remainder and boundary","state":"VERIFIED","checks":[{"selector":"DniRemainders","state":"VERIFIED","evidence":[{"id":6,"profile":"DniRemainders","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** numbers 0 through 22 are padded to eight digits\n- **THEN** the matching letter passes and the next letter cyclically fails\n- **AND** 00000023T and 99999999R pass","line":47,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":6,"anchor":"evidence-automated-6","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"DniRemainders","profile":"DniRemainders","recorded_at":"2026-12-30T10:42:24.758Z","duration_ms":1255,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"A NIE SHALL use X, Y or Z followed by seven ASCII digits and a DNI control letter.\nThe numeric equivalents of the prefixes are 0, 1 and 2 respectively.","id":"NIF-005","title":"Check NIE prefixes","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":52,"criteria":[{"id":"NIF-005-01","title":"Distinguish identical numeric bodies","state":"VERIFIED","checks":[{"selector":"NiePrefixes","state":"VERIFIED","evidence":[{"id":7,"profile":"NiePrefixes","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** the seven digits are 1234567\n- **THEN** X1234567L, Y1234567X and Z1234567R pass\n- **AND** X1234567X, Y1234567R and Z1234567L fail","line":57,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":7,"anchor":"evidence-automated-7","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"NiePrefixes","profile":"NiePrefixes","recorded_at":"2026-12-30T10:42:25.975Z","duration_ms":1193,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"An entity identifier SHALL contain a supported prefix, seven ASCII digits and\na control character. Double digits in positions 1, 3, 5 and 7 of the numeric\nbody and sum the decimal digits of the products with the unchanged even positions.\nThe control is the distance to the next multiple of ten, zero for an exact\nmultiple. Its letter is indexed from zero in JABCDEFGHI.","id":"NIF-006","title":"Check entity controls","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":62,"criteria":[{"id":"NIF-006-01","title":"Enforce the control representation for every prefix","state":"VERIFIED","checks":[{"selector":"EntityControls","state":"VERIFIED","evidence":[{"id":8,"profile":"EntityControls","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** the numeric body is 1234567 (control 4 or D) or 0000000 (0 or J)\n- **THEN** ABEH accept only the digit, PQRSWN only the letter and CDFGJUV either\n- **AND** 5 and E fail for body 1234567 regardless of prefix","line":70,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":8,"anchor":"evidence-automated-8","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"EntityControls","profile":"EntityControls","recorded_at":"2026-12-30T10:42:27.186Z","duration_ms":1190,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"The validator SHALL distinguish generated DNI values from corrupted inputs.","id":"NIF-009","title":"Reject mutated identifiers","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":75,"criteria":[{"id":"NIF-009-01","title":"Reject mutated identifiers","state":"VERIFIED","checks":[{"selector":"GeneratedIdentifiers","state":"VERIFIED","evidence":[{"id":9,"profile":"GeneratedIdentifiers","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** 1,000 eight-digit bodies are generated with seed 102\n- **THEN** the correct letter passes, while a shifted letter and a non-ASCII substitution fail","line":79,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":9,"anchor":"evidence-automated-9","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"GeneratedIdentifiers","profile":"GeneratedIdentifiers","recorded_at":"2026-12-30T10:42:28.474Z","duration_ms":1267,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"A validator instance SHALL produce consistent results across callers.","id":"NIF-012","title":"Share one validator","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":83,"criteria":[{"id":"NIF-012-01","title":"Share one validator","state":"VERIFIED","checks":[{"selector":"ConcurrentCalls","state":"VERIFIED","evidence":[{"id":10,"profile":"ConcurrentCalls","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** 6,000 parallel iterations mix valid and invalid DNI, NIE and entity identifiers\n- **THEN** both overloads return the expected result for every iteration","line":87,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":10,"anchor":"evidence-automated-10","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"ConcurrentCalls","profile":"ConcurrentCalls","recorded_at":"2026-12-30T10:42:29.746Z","duration_ms":1249,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"INIFValidator SHALL retain both Boolean overloads and stable type values.","id":"NIF-013","title":"Preserve the public interface","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":91,"criteria":[{"id":"NIF-013-01","title":"Preserve the public interface","state":"VERIFIED","checks":[{"selector":"PublicContract","state":"VERIFIED","evidence":[{"id":11,"profile":"PublicContract","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** a caller binds both overloads to delegates\n- **THEN** both accept a valid DNI and NaturalPerson, LegalPerson and Foreigner retain values 0, 1 and 2","line":95,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":11,"anchor":"evidence-automated-11","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"PublicContract","profile":"PublicContract","recorded_at":"2026-12-30T10:42:30.923Z","duration_ms":1155,"exit_code":0,"current":true}],"manual_history":[]}]},{"body":"A .NET 8 application SHALL consume the exact package version using only the local feed.","id":"NIF-014","title":"Install the Release artifact","state":"VERIFIED","source":"openspec/specs/nif/spec.md","line":99,"criteria":[{"id":"NIF-014-01","title":"Install the Release artifact","state":"VERIFIED","checks":[{"selector":"consumer","state":"VERIFIED","evidence":[{"id":12,"profile":"consumer","result":"PASSED"}]}],"manual":false,"body":"- **WHEN** a consumer restores with an empty package cache and no project reference\n- **THEN** it builds and runs, accepts one example per type and rejects an overlong DNI","line":103,"evidence_history":[{"evidence_type":"unclassified","origin":"local","method":"direct","freshness":"current","id":12,"anchor":"evidence-automated-12","result":"PASSED","revision":"366db0b43b27120a1a6980974896f6721d6c0df4","selector":"consumer","profile":"consumer","recorded_at":"2026-12-30T10:42:32.906Z","duration_ms":1937,"exit_code":0,"current":true}],"manual_history":[]}]}],"comparison":{"base":"7cd7153eb776eb84b92216559c07561c340b4e44","head":"366db0b43b27120a1a6980974896f6721d6c0df4","files":[{"path":"README.md","change":"M"}],"unknown_impact":["README.md"],"potentially_affected":[],"checks":[{"requirement":"NIF-001","criterion":"NIF-001-01","selector":"validation","profile":"validation","state":"PASSED","potentially_affected":false,"head_evidence":1},{"requirement":"NIF-001","criterion":"NIF-001-02","selector":"TypeSelection","profile":"TypeSelection","state":"PASSED","potentially_affected":false,"head_evidence":2},{"requirement":"NIF-002","criterion":"NIF-002-01","selector":"package","profile":"package","state":"PASSED","potentially_affected":false,"head_evidence":3},{"requirement":"NIF-003","criterion":"NIF-003-01","selector":"IsValid_MalformedInput_ReturnsFalseForAllTypes","profile":"IsValid_MalformedInput_ReturnsFalseForAllTypes","state":"PASSED","potentially_affected":false,"head_evidence":4},{"requirement":"NIF-003","criterion":"NIF-003-02","selector":"IsValid_LowercaseControlLetter_IsCultureIndependent","profile":"IsValid_LowercaseControlLetter_IsCultureIndependent","state":"PASSED","potentially_affected":false,"head_evidence":5},{"requirement":"NIF-004","criterion":"NIF-004-01","selector":"DniRemainders","profile":"DniRemainders","state":"PASSED","potentially_affected":false,"head_evidence":6},{"requirement":"NIF-005","criterion":"NIF-005-01","selector":"NiePrefixes","profile":"NiePrefixes","state":"PASSED","potentially_affected":false,"head_evidence":7},{"requirement":"NIF-006","criterion":"NIF-006-01","selector":"EntityControls","profile":"EntityControls","state":"PASSED","potentially_affected":false,"head_evidence":8},{"requirement":"NIF-009","criterion":"NIF-009-01","selector":"GeneratedIdentifiers","profile":"GeneratedIdentifiers","state":"PASSED","potentially_affected":false,"head_evidence":9},{"requirement":"NIF-012","criterion":"NIF-012-01","selector":"ConcurrentCalls","profile":"ConcurrentCalls","state":"PASSED","potentially_affected":false,"head_evidence":10},{"requirement":"NIF-013","criterion":"NIF-013-01","selector":"PublicContract","profile":"PublicContract","state":"PASSED","potentially_affected":false,"head_evidence":11},{"requirement":"NIF-014","criterion":"NIF-014-01","selector":"consumer","profile":"consumer","state":"PASSED","potentially_affected":false,"head_evidence":12}],"runnable_checks":12},"evolution":{"base":"7cd7153eb776eb84b92216559c07561c340b4e44","head":"366db0b43b27120a1a6980974896f6721d6c0df4","counts":{"MISSING_EVIDENCE":12},"requirements":[{"id":"NIF-001","title":"Select the identifier type","changes":[{"criterion":"NIF-001-01","kind":"automated","selector":"validation","profile":"validation","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":1,"fragment":"#evidence-automated-1","result":"PASSED"}},{"criterion":"NIF-001-02","kind":"automated","selector":"TypeSelection","profile":"TypeSelection","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":2,"fragment":"#evidence-automated-2","result":"PASSED"}}]},{"id":"NIF-002","title":"Package the library","changes":[{"criterion":"NIF-002-01","kind":"automated","selector":"package","profile":"package","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":3,"fragment":"#evidence-automated-3","result":"PASSED"}}]},{"id":"NIF-003","title":"Handle untrusted text","changes":[{"criterion":"NIF-003-01","kind":"automated","selector":"IsValid_MalformedInput_ReturnsFalseForAllTypes","profile":"IsValid_MalformedInput_ReturnsFalseForAllTypes","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":4,"fragment":"#evidence-automated-4","result":"PASSED"}},{"criterion":"NIF-003-02","kind":"automated","selector":"IsValid_LowercaseControlLetter_IsCultureIndependent","profile":"IsValid_LowercaseControlLetter_IsCultureIndependent","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":5,"fragment":"#evidence-automated-5","result":"PASSED"}}]},{"id":"NIF-004","title":"Check DNI letters","changes":[{"criterion":"NIF-004-01","kind":"automated","selector":"DniRemainders","profile":"DniRemainders","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":6,"fragment":"#evidence-automated-6","result":"PASSED"}}]},{"id":"NIF-005","title":"Check NIE prefixes","changes":[{"criterion":"NIF-005-01","kind":"automated","selector":"NiePrefixes","profile":"NiePrefixes","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":7,"fragment":"#evidence-automated-7","result":"PASSED"}}]},{"id":"NIF-006","title":"Check entity controls","changes":[{"criterion":"NIF-006-01","kind":"automated","selector":"EntityControls","profile":"EntityControls","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":8,"fragment":"#evidence-automated-8","result":"PASSED"}}]},{"id":"NIF-009","title":"Reject mutated identifiers","changes":[{"criterion":"NIF-009-01","kind":"automated","selector":"GeneratedIdentifiers","profile":"GeneratedIdentifiers","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":9,"fragment":"#evidence-automated-9","result":"PASSED"}}]},{"id":"NIF-012","title":"Share one validator","changes":[{"criterion":"NIF-012-01","kind":"automated","selector":"ConcurrentCalls","profile":"ConcurrentCalls","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":10,"fragment":"#evidence-automated-10","result":"PASSED"}}]},{"id":"NIF-013","title":"Preserve the public interface","changes":[{"criterion":"NIF-013-01","kind":"automated","selector":"PublicContract","profile":"PublicContract","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":11,"fragment":"#evidence-automated-11","result":"PASSED"}}]},{"id":"NIF-014","title":"Install the Release artifact","changes":[{"criterion":"NIF-014-01","kind":"automated","selector":"consumer","profile":"consumer","state":"MISSING_EVIDENCE","reason":"The base revision has no evidence.","head_evidence":{"id":12,"fragment":"#evidence-automated-12","result":"PASSED"}}]}]},"actions":[]}</script>
+<script>(() => {
+  "use strict";
+  const el = (id) => document.getElementById(id);
+  const { pilots = [], ...report } = JSON.parse(el("data").textContent);
+  const requirements = report.requirements;
+  const summary = report.summary;
+  const criteria = requirements.flatMap((a) =>
+    a.criteria.map((c) => {
+      const evidence = [...c.evidence_history, ...c.manual_history];
+      let reason = "";
+      if (c.state === "PENDING") {
+        if (c.manual) reason = "Revisión manual";
+        else if (!c.checks?.length) reason = "Sin prueba vinculada";
+        else if (c.missing_profile) reason = "Sin perfil configurado";
+        else reason = "Revisar ejecución";
+      }
+      return { a, c, evidence, reason };
+    }),
+  );
+  const evidence = criteria.flatMap((row) =>
+    row.evidence.map((e) => ({ ...row, e })),
+  );
+  const labels = {
+    test: "Test", analysis: "Análisis", documentation: "Documentación",
+    infrastructure: "Infraestructura", artifact: "Artefacto", receipt: "Registro externo",
+    manual: "Revisión manual", unclassified: "Sin clasificar", unknown: "Desconocido",
+    local: "Local", docker: "Docker", "github-actions": "GitHub Actions",
+    "gitlab-ci": "GitLab CI", external: "Externo", human: "Persona",
+    direct: "Ejecución directa", recorded: "Validación de registro", review: "Revisión humana",
+    current: "Actual", stale: "Obsoleta", historical: "Histórica", reused: "Reutilizada",
+    RECORDED: "Registrado", COMPARED: "Comparado",
+    VERIFIED: "Verificado",
+    PENDING: "Pendiente",
+    FAILED: "Fallido",
+    PARTIALLY_VERIFIED: "Parcial",
+    NEEDS_REVIEW: "Por revisar",
+    PASSED: "Superado",
+    INDETERMINATE: "Indeterminado",
+    ERROR: "Error",
+    SKIPPED: "Omitido",
+    TIMEOUT: "Tiempo agotado",
+  };
+  const colors = {
+    VERIFIED: "#11a389",
+    PENDING: "#efa938",
+    FAILED: "#da6175",
+    NEEDS_REVIEW: "#ccd6e2",
+    PARTIALLY_VERIFIED: "#6787c9",
+  };
+  const names = ["Resumen", "Requisitos", "Evidencias"];
+  if (pilots.length) names.push("Pilotos CI");
+  const titles = [
+    "Informe de verificación",
+    "Requisitos",
+    "Evidencias de verificación",
+    "Pilotos de integración continua",
+  ];
+  let tab = 0,
+    visible = [],
+    expanded = false;
+  const escapeText = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (x) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[x],
+    );
+  // All substitutions are escaped unless they come from this tagged template.
+  class Markup extends String {}
+  function html(parts, ...values) {
+    const safe = (value) =>
+      value instanceof Markup
+        ? value
+        : Array.isArray(value)
+          ? value.map(safe).join("")
+          : escapeText(value);
+    return new Markup(
+      parts.reduce(
+        (text, part, i) =>
+          text + part + (i < values.length ? safe(values[i]) : ""),
+        "",
+      ),
+    );
+  }
+  function badge(state) {
+    const tone = ["VERIFIED", "PASSED"].includes(state)
+      ? "ok"
+      : ["FAILED", "ERROR", "TIMEOUT"].includes(state)
+        ? "bad"
+        : "warn";
+    return html`<span class="pill ${tone}">${labels[state] || state}</span>`;
+  }
+  function options(id, label, values) {
+    el(id).replaceChildren(
+      new Option(label, ""),
+      ...values.map((v) => new Option(labels[v] || v, v)),
+    );
+  }
+  const facets = ["evidence_type", "origin", "method", "freshness"];
+  const facetNames = ["Tipo", "Origen", "Método", "Vigencia"];
+  facets.forEach((key, index) => {
+    const values = [...new Set(evidence.map(({ e }) => e[key]))].sort();
+    options(key, facetNames[index] + " · Todos", values);
+  });
+  const sources = [...new Set(requirements.map((a) => a.source))].sort();
+  options("source", "Todas las especificaciones", sources);
+  for (const option of [...el("source").options].slice(1))
+    option.textContent = option.value
+      .replace(/^openspec\/specs\//, "")
+      .replace(/\/spec\.md$/, "");
+  const pending = new Map();
+  for (const { reason } of criteria)
+    if (reason) pending.set(reason, (pending.get(reason) || 0) + 1);
+  function dashboard() {
+    const counts = summary.criterion_states,
+      req = summary.requirement_states;
+    const pct = (value) =>
+      criteria.length ? (100 * value) / criteria.length : 0;
+    const green = pct(counts.VERIFIED);
+    const mixed = summary.mixed_support_criteria;
+    const direct = summary.direct_test_criteria - mixed;
+    const external = summary.external_or_manual_criteria - mixed;
+    const other = counts.VERIFIED - direct - external - mixed;
+    const support = (label, n) => n ? html`<div class="support">
+      <strong>${n}</strong>
+      <div>${label}<small>${(n / counts.VERIFIED).toLocaleString("es-ES", { style: "percent", maximumFractionDigits: 1 })} de los verificados</small></div></div>` : "";
+    const fill = criteria.length
+      ? `conic-gradient(#11a389 ${green}%,#efa938 0 ${green + pct(counts.PENDING)}%,#da6175 0)`
+      : "#e8edf2";
+    const states = ["VERIFIED", "PARTIALLY_VERIFIED", "NEEDS_REVIEW", "FAILED"];
+    return html`<div class="cards">
+      <section class="box">
+        <h3>Criterios de aceptación</h3>
+        <div class="flex" style="gap:22px">
+          <div class="ring" style="background:${fill}">
+            <div class="hole">
+              <span class="big"
+                >${criteria.length ? green.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + "%" : "—"}</span
+              ><small>de ${criteria.length}</small>
+            </div>
+          </div>
+          <div class="legend">
+            ${["VERIFIED", "PENDING", "FAILED"].map((s) => html`<button data-state="${s}"><span class="dot" style="--color:${colors[s]}"></span>${labels[s]}s<b>${counts[s]}</b></button>`)}
+          </div>
+        </div>
+      </section>
+      <section class="box">
+        <h3>Requisitos verificados</h3>
+        <span class="big">${req.VERIFIED}</span> de ${requirements.length}
+        <div class="bar">
+          ${states.map((s) => html`<i style="width:${(100 * req[s]) / (requirements.length || 1)}%;--color:${colors[s]}"></i>`)}
+        </div>
+        ${states
+          .slice(1)
+          .filter((s) => s !== "FAILED" || req[s])
+          .map(
+            (s) =>
+              html`<div class="line">
+                <span class="dot" style="--color:${colors[s]}"></span
+                >${s === "NEEDS_REVIEW" ? labels[s] : labels[s] === "Parcial" ? "Parcialmente verificados" : "Fallidos"}<b
+                  >${req[s]}</b
+                >
+              </div>`,
+          )}
+      </section>
+      <section class="box legend action">
+        <h3>
+          Acciones pendientes <span class="pill warn">${counts.PENDING}</span>
+        </h3>
+        ${pending.size ? [...pending].sort((a, b) => b[1] - a[1]).map(([why, count]) => html`<button data-kind="${why}">${why}<b>${count}</b></button>`) : "Sin criterios pendientes"}
+      </section>
+    </div>
+    ${counts.VERIFIED ? html`<section class="box coverage">
+      <h3>Criterios verificados · ${counts.VERIFIED} en total</h3>
+      <div class="support-grid">
+        ${support("Con tests directos", direct)}
+        ${support("Con evidencia externa o manual", external)}
+        ${support("Con tests y evidencia externa o manual", mixed)}
+        ${support("Con otras comprobaciones", other)}
+      </div>
+    </section>` : ""}`;
+  }
+  function distribution() {
+    const types = Object.entries(summary.current_evidence_types);
+    const total = types.reduce((sum, [, count]) => sum + count, 0);
+    return html`<section class="box coverage">
+      <h3>Registros de evidencia vigentes · ${total}</h3>
+      <p>Un criterio puede tener varios registros. Selecciona un tipo para ver sus evidencias vigentes.</p>
+      <div class="flex distribution">
+        ${types.sort((a,b) => b[1]-a[1]).map(([key,n]) =>
+          html`<button data-type="${key}">${labels[key] || key} · ${n}</button>`)}
+      </div>
+    </section>`;
+  }
+  function scanDetail(scan) {
+    if (scan.error) return html`<p>Escaneo incompleto · ${scan.error}</p>`;
+    const count = (n, one, many) => n + " " + (n === 1 ? one : many);
+    if (scan.go) {
+      const uncalled = scan.go.not_called || [];
+      return html`<p>govulncheck ${scan.go.scanner_version} · ${scan.go.module} · ${count(scan.packages, "módulo", "módulos")} · ${count(scan.violations, "símbolo vulnerable llamado", "símbolos vulnerables llamados")} · base de datos del ${scan.go.db_last_modified}</p>
+      <ul>${scan.findings.map((f) => html`<li>${f.package} ${f.version} · ${f.advisory} · ${f.symbol} llamado desde ${f.caller}${f.fixed_version ? " · corregido en " + f.fixed_version : ""}</li>`)}</ul>
+      ${uncalled.length ? html`<p>Sin llamadas · ${uncalled.join(", ")}</p>` : ""}`;
+    }
+    return html`<p>Escaneo · ${count(scan.packages, "paquete", "paquetes")} · ${count(scan.findings.length, "hallazgo", "hallazgos")} · ${scan.violations} desde ${scan.minimum_severity}</p>
+      <ul>${scan.findings.map((f) => html`<li>${f.package} ${f.version} · ${f.advisory} · ${f.severity}</li>`)}</ul>`;
+  }
+  function mutationDetail(m) {
+    const names = { Survived: "Sobrevive", NoCoverage: "Sin cobertura", RuntimeError: "Error de ejecución", Pending: "Pendiente", Timeout: "Tiempo agotado" };
+    const more = (mutant) => mutant.test_count > mutant.tests.length ? " y " + (mutant.test_count - mutant.tests.length) + " más" : "";
+    const others = [[m.timeout, "con tiempo agotado"], [m.runtime_error, "con error de ejecución"], [m.compile_error, "con error de compilación"], [m.ignored, "ignoradas"], [m.pending, "pendientes"]].filter(([n]) => n).map(([n, label]) => " · " + label + " " + n).join("");
+    return html`${m.files ? html`<p>Mutaciones · ${m.score === null ? "puntuación desconocida" : m.score.toFixed(2) + "%"} (mínimo ${m.minimum_score}%) · eliminadas ${m.killed} · supervivientes ${m.survived} · sin cobertura ${m.no_coverage}${others}${m.tool ? " · " + m.tool + " " + (m.tool_version || "") : ""}</p>` : ""}
+      ${m.error ? html`<p>Informe de mutación no concluyente · ${m.error}</p>` : ""}
+      <ul>${m.mutants.map((x) => html`<li>${names[x.status] || x.status} · ${x.file}:${x.line}:${x.column} · ${x.mutator}${x.replacement ? " → " + x.replacement : ""}${x.tests ? " · cubierta por " + x.tests.join(", ") + more(x) : ""}</li>`)}</ul>
+      ${m.omitted ? html`<p>${m.omitted} mutaciones más sin listar</p>` : ""}`;
+  }
+  function details({ a, c, evidence, reason, e }) {
+    const tasks = [...(a.tasks || []), ...(c.tasks || [])];
+    return html`<div class="detail">
+      <code>${a.source}#L${c.line}</code>
+      <p class="description">${c.body}</p>
+      ${tasks.map((t) => html`<p>Tarea · ${t.id} · ${t.title} · ${t.files?.join(", ")}</p>`)}
+      <p>${[...(a.files || []), ...(c.files || [])].join(", ")}</p>
+      <strong>${reason}</strong>
+      ${(c.checks || []).map((t) => html`<p><code>${t.selector}</code></p>`)}
+      ${(e ? [e] : evidence).map(
+        (item) =>
+          html`<h3>
+              <a href="#${item.anchor}">Evidencia #${item.id}</a> ·
+              ${badge(item.result)}${item.failure_kind ? " (" + item.failure_kind + ")" : ""} · ${facets.map((key) => labels[item[key]] || item[key]).join(" · ")}
+            </h3>
+            <p>
+              ${item.author ? item.author + " · " + item.description : item.profile + " · " + item.duration_ms + " ms · Salida " + (item.exit_code ?? "—")}
+            </p>
+            <p>${item.recorded_at || item.recorded} · ${item.revision}</p>
+            ${item.scan ? scanDetail(item.scan) : ""}
+            ${item.mutation ? mutationDetail(item.mutation) : ""}`,
+      )}
+    </div>`;
+  }
+  function row(item) {
+    const { a, c, e, children, state, reason } = item;
+    const localID = a.id.startsWith(a.source + "#") ? a.id.slice(a.source.length + 1) : a.id;
+    const id = e ? "#" + e.id : c ? c.id : localID;
+    const title = e ? e.selector || e.author : c ? c.title : a.title;
+    const sub = e
+      ? c.id + " · " + labels[e.evidence_type] + " · " + labels[e.origin] + " · " + labels[e.freshness] +
+        (e.imported_from ? " · Importada de " + e.imported_from : "") + " · " + c.title
+      : c
+        ? localID + " · " + a.title
+        : a.source;
+    const info = e
+      ? e.author
+        ? "Manual"
+        : e.duration_ms + " ms"
+      : c
+        ? reason || (item.evidence.length === 1 ? "1 registro" : item.evidence.length + " registros")
+        : !a.criteria.length ? "Sin criterios" : a.criteria.filter((y) => y.state === "VERIFIED").length +
+          " de " +
+          a.criteria.length;
+    return html`<details ${expanded ? "open" : ""}>
+      <summary class="row">
+        <span class="id" title="${a.id}">${id}</span
+        ><span class="title">${title}<small>${sub}</small></span
+        ><span class="sub">${info}</span><span>${badge(state)}</span>
+      </summary>
+      ${
+        children ? html`<div class="detail">
+            <code>${a.id} · ${a.source}#L${a.line}</code>
+            ${a.body ? html`<p class="description">${a.body}</p>` : ""}
+            ${!a.criteria.length ? "El documento no vincula criterios explícitos a este requisito." : ""}
+          </div>` : ""
+      }
+      ${
+        children
+          ? children.map(
+              (y) =>
+                html`<div class="section">
+                    ${y.c.id} · ${y.c.title}${badge(y.c.state)}
+                  </div>
+                  ${details(y)}`,
+            )
+          : details(item)
+      }
+    </details>`;
+  }
+
+  function render() {
+    if (tab === 3) return;
+    const term = el("q").value.trim().toLowerCase(),
+      state = el("state").value,
+      source = el("source").value,
+      kind = el("kind").value;
+    const active = facets.filter((key) => el(key).value);
+    const accepts = (item) => active.every((key) =>
+      key === "freshness" && el(key).value === "selected" ? item.current : item[key] === el(key).value);
+    const matches = (tab === 2 ? evidence : criteria).filter(
+      ({ a, c, e, evidence, reason }) => {
+        if (source && a.source !== source) return false;
+        if (active.length && !(e ? accepts(e) : evidence.some(accepts))) return false;
+        if (kind === "with" ? !evidence.length : kind && kind !== reason)
+          return false;
+        return (
+          !term ||
+          JSON.stringify([
+            a.id,
+            a.title,
+            a.body,
+            a.source,
+            a.tasks,
+            a.files,
+            c.id,
+            c.title,
+            c.body,
+            c.files,
+            c.tasks,
+            e || c,
+          ])
+            .toLowerCase()
+            .includes(term)
+        );
+      },
+    ).map((item) => active.length ? { ...item, evidence: item.evidence.filter(accepts) } : item);
+    if (tab === 1) {
+      const groups = new Map();
+      for (const item of matches) {
+        if (!groups.has(item.a)) groups.set(item.a, []);
+        groups.get(item.a).push(item);
+      }
+      visible = requirements
+        .filter(
+          (a) =>
+            groups.has(a) ||
+            (!a.criteria.length &&
+              !active.length &&
+              (!term || JSON.stringify([a.id, a.title, a.source, a.body]).toLowerCase().includes(term)) &&
+              !kind &&
+              (!source || source === a.source)),
+        )
+        .map((a) => ({ a, children: groups.get(a) || [], state: a.state }));
+    } else
+      visible = matches.map((item) => ({
+        ...item,
+        state: item.e?.result || item.c.state,
+      }));
+    if (state) visible = visible.filter((x) => x.state === state);
+    el("count").textContent =
+      visible.length + " de " + [criteria, requirements, evidence][tab].length;
+    el("expand").textContent = expanded ? "Contraer todo" : "Desplegar todo";
+    el("rows").innerHTML = html`<div class="row labels">
+        <span>${["ID", "ID", "Evidencia"][tab]}</span
+        ><span
+          >${["Criterio / Requisito", "Requisito", "Prueba / Criterio"][tab]}</span
+        ><span>${["Evidencia", "Criterios verificados", "Duración"][tab]}</span
+        ><span>Estado</span>
+      </div>
+      ${visible.length ? visible.map(row) : html`<div class="section">Sin resultados. Prueba a cambiar los filtros.</div>`}`;
+  }
+  function reset() {
+    for (const key of ["q", "source", "state", "kind", ...facets]) el(key).value = "";
+  }
+  function show(index) {
+    tab = index;
+    expanded = false;
+    el("heading").textContent = titles[index];
+    el("nav").innerHTML =
+      html`${names.map((name, i) => html`<button data-tab="${i}" aria-current="${index === i}">${name}</button>`)}`;
+    el("dash").innerHTML =
+      index === 0
+        ? dashboard()
+        : index === 3
+          ? html`<p>
+                Resultados independientes de la verificación del proyecto.
+              </p>
+              <div class="pilot">
+                ${pilots.map(
+                  (p) =>
+                    html`<section class="box">
+                      <h3>${p.title} ${badge(p.result)}</h3>
+                      <p>${p.detail}</p>
+                    </section>`,
+                )}
+              </div>`
+          : index === 2 ? distribution() : "";
+    el("sheet").hidden = el("csv").hidden = index === 3;
+    // The server renders the trend chart, so it needs no data handling here.
+    if (el("trendBox")) el("trendBox").hidden = index !== 0;
+    el("caption").textContent = [
+      "Criterios",
+      "Requisitos por especificación",
+      "Evidencias",
+      "",
+    ][index];
+    options(
+      "state",
+      "Todos los estados",
+      index === 2
+        ? [...new Set(evidence.map((x) => x.e.result))]
+        : Object.keys(
+            index === 1 ? summary.requirement_states : summary.criterion_states,
+          ),
+    );
+    options("kind", "Toda la evidencia", ["with", ...pending.keys()]);
+    el("kind").options[1].textContent = "Con evidencia";
+    el("kind").hidden = index === 2;
+    reset();
+    render();
+  }
+  el("dashboard").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.tab) show(Number(b.dataset.tab));
+    if (b.dataset.type) {
+      show(2);
+      el("evidence_type").value = b.dataset.type;
+      el("freshness").value = "selected";
+      render();
+    }
+    if (b.dataset.kind || b.dataset.state) {
+      reset();
+      el("kind").value = b.dataset.kind || "";
+      el("state").value = b.dataset.state || "";
+      render();
+      el("sheet").scrollIntoView();
+    }
+  });
+  el("q").oninput = render;
+  el("freshness").add(new Option("Vigentes (incluye reutilizadas)", "selected"));
+  for (const key of ["state", "source", "kind", ...facets]) el(key).onchange = render;
+  el("clear").onclick = () => {
+    reset();
+    render();
+  };
+  el("expand").onclick = () => {
+    expanded = !expanded;
+    render();
+  };
+  function download(name, type, content) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  el("json").onclick = () =>
+    download(
+      tab === 3 ? "pilots.json" : "report.json",
+      "application/json",
+      JSON.stringify(tab === 3 ? pilots : report, null, 2),
+    );
+  function csvCell(value) {
+    const text = String(value ?? "")
+      .replace(/^(?=\s*[=+@-])/, "'")
+      .replaceAll('"', '""');
+    return '"' + text + '"';
+  }
+  el("csv").onclick = () => {
+    const rows = [
+      [
+        "Requisito",
+        "Título",
+        "Especificación",
+        "Criterio",
+        "Escenario",
+        "Estado",
+        "Prueba",
+        "Evidencia",
+        "Duración ms",
+        "Pendiente",
+        ...facetNames,
+      ],
+    ];
+    for (const { a, c, e, state, reason, evidence } of visible)
+      rows.push([
+        a.id,
+        a.title,
+        a.source,
+        c?.id,
+        c?.title,
+        state,
+        e?.selector || c?.checks?.map((t) => t.selector).join(", "),
+        e?.id || evidence?.map((t) => t.id).join(", "),
+        e?.duration_ms,
+        reason,
+        ...facets.map((key) => [...new Set((e ? [e] : evidence || []).map((item) => labels[item[key]] || item[key]))].join(", ")),
+      ]);
+    download(
+      names[tab] + ".csv",
+      "text/csv;charset=utf-8",
+      "\ufeff" + rows.map((row) => row.map(csvCell).join(";")).join("\r\n"),
+    );
+  };
+  function navigate() {
+    const target = document.getElementById(location.hash.slice(1));
+    const full =
+      target && (target === el("full") || el("full").contains(target));
+    el("dashboard").hidden = !!full;
+    el("full").hidden = !full;
+    el("back").hidden = false;
+    if (full) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+  el("fullButton").onclick = () => (location.hash = "full");
+  el("back").onclick = () => (location.hash = "");
+  window.addEventListener("hashchange", navigate);
+  show(0);
+  navigate();
+})();
+</script>
+</body>
+</html>
+
+
+
