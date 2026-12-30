@@ -4,6 +4,7 @@
     {
         NaturalPerson,
         LegalPerson,
-        Foreigner
+        Foreigner,
+        SpecialPerson
     }
 }

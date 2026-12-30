@@ -32,4 +32,6 @@ validator.IsValid("X1234567L", NIFType.Foreigner);     // NIE
 validator.IsValid("N7685328B", NIFType.LegalPerson);   // Company NIF
 ```
 
+From version 1.1.0, use `validator.IsValid("M1234567L", NIFType.SpecialPerson)` for K, L or M followed by seven digits and a control letter.
+
 Validation checks the format and control character. It cannot confirm whether an identifier has been issued.
