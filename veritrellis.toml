@@ -89,3 +89,13 @@ timeout_seconds = 180
 selector = "ReferenceExamples"
 command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.ReferenceExamples", "--", "RunConfiguration.TreatNoTestsAsError=true"]
 timeout_seconds = 180
+
+[profiles.EntityPrefixSet]
+selector = "EntityPrefixSet"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.EntityPrefixSet", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180
+
+[profiles.SpecialNumericScope]
+selector = "SpecialNumericScope"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.SpecialNumericScope", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180

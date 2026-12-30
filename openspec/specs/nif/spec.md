@@ -136,9 +136,30 @@ SpecialPerson SHALL use the seven ASCII digits after K, L or M for the DNI check
 - **WHEN** the body is 1234567
 - **THEN** all three prefixes accept L, reject an incorrect letter and remain distinct from DNI, NIE and entity types
 
+### Requirement: NIF-008 Enforce the supported identifier structures
+
+The validator SHALL distinguish the entity prefix set from the numeric subset
+of special personal identifiers. The sources below describe structure. They
+do not establish the checksum algorithms or confirm issuance.
+
+| Reference | Rule and implementation scope |
+| --- | --- |
+| [Orden EHA/451/2008, articles 2–5](https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580) · [reviewed copy](https://github.com/leyabierta/leyes/blob/797f8a6889954ad3902acf0f6b41bc91c2b228ac/es/BOE-A-2008-3580.md) | One prefix, seven digits and one control character. Article 3 lists Spanish entities, article 4 assigns N to foreign entities and article 5 assigns W to permanent establishments. |
+| [RD 1065/2007, articles 19–20](https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984) · [reviewed copy](https://github.com/leyabierta/leyes/blob/797f8a6889954ad3902acf0f6b41bc91c2b228ac/es/BOE-A-2007-15984.md) | K and L under article 19 and M under article 20 allow seven alphanumeric characters and an alphabetic check character. Only numeric bodies have checksum support here. |
+
+#### Scenario: NIF-008-01 Classify every entity prefix
+- **WHEN** each letter A through Z precedes 1234567 with control 4 or D
+- **THEN** only ABCDEFGHJPQRSUV, N and W accept at least one representation as LegalPerson
+- **AND** replacing any body digit with A fails for both representations
+
+#### Scenario: NIF-008-02 Limit special identifiers to supported checksums
+- **WHEN** K, L or M precedes 1234567
+- **THEN** L is accepted as the control and a numeric control is rejected
+- **AND** replacing any body digit with A returns false because that format is unsupported
+
 ### Requirement: NIF-016 Check external reference examples
 
-The validator SHALL reproduce the compact examples in the [python-stdnum NIF documentation](https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/es/nif.py). This is an interoperability check. Regulatory review against RD 1065/2007 articles 19–20 and Orden EHA/451/2008 remains pending.
+The validator SHALL reproduce the compact examples in the [python-stdnum NIF documentation](https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/es/nif.py). This is an interoperability check.
 
 #### Scenario: NIF-016-01 Check external reference examples
 - **WHEN** the documented DNI, NIE, entity and M identifiers are supplied without separators

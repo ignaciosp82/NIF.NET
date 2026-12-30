@@ -35,3 +35,8 @@ validator.IsValid("N7685328B", NIFType.LegalPerson);   // Company NIF
 From version 1.1.0, use `validator.IsValid("M1234567L", NIFType.SpecialPerson)` for K, L or M followed by seven digits and a control letter.
 
 Validation checks the format and control character. It cannot confirm whether an identifier has been issued.
+
+## Official NIF rules (BOE)
+
+- [Individuals — Real Decreto 1065/2007, articles 19–20](https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984#a19)
+- [Companies and other entities — Orden EHA/451/2008, articles 2–5](https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580#a2)
