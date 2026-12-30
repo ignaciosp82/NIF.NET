@@ -43,3 +43,15 @@ requirements:
     criteria:
       - id: NIF-014-01
         tests: [consumer]
+  - id: NIF-010
+    criteria:
+      - id: NIF-010-01
+        tests: [net10]
+  - id: NIF-011
+    criteria:
+      - id: NIF-011-01
+        tests: [benchmark]
+  - id: NIF-015
+    criteria:
+      - id: NIF-015-01
+        tests: [regression]

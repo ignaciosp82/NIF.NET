@@ -103,3 +103,27 @@ A .NET 8 application SHALL consume the exact package version using only the loca
 #### Scenario: NIF-014-01 Install the Release artifact
 - **WHEN** a consumer restores with an empty package cache and no project reference
 - **THEN** it builds and runs, accepts one example per type and rejects an overlong DNI
+
+### Requirement: NIF-010 Support .NET 10 consumers
+
+The same package SHALL work on .NET 8 (NIF-014) and .NET 10.
+
+#### Scenario: NIF-010-01 Support .NET 10 consumers
+- **WHEN** the isolated consumer targets net10.0
+- **THEN** the sample validates DNI, NIE and entity identifiers and rejects malformed input
+
+### Requirement: NIF-011 Measure validation costs
+
+Release verification SHALL record elapsed time and managed allocations per call.
+
+#### Scenario: NIF-011-01 Measure validation costs
+- **WHEN** the .NET 8 consumer measures 100,000 calls after 10,000 warm-up calls per input
+- **THEN** the CSV contains eight measurements and all calls give consistent results. Timings are diagnostic and have no pass threshold
+
+### Requirement: NIF-015 Compare published behavior
+
+The candidate SHALL preserve results for the fixed 1.0.2 consumer corpus.
+
+#### Scenario: NIF-015-01 Compare published behavior
+- **WHEN** the same application runs against NuGet.org version 1.0.2 and the local package with independent caches
+- **THEN** all eight inputs yield identical results for automatic validation and each original type

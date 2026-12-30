@@ -64,3 +64,18 @@ timeout_seconds = 120
 selector = "consumer"
 command = ["python3", ".github/check_consumer.py"]
 timeout_seconds = 120
+
+[profiles.net10]
+selector = "net10"
+command = ["python3", ".github/check_consumer.py", "net10.0"]
+timeout_seconds = 180
+
+[profiles.benchmark]
+selector = "benchmark"
+command = ["python3", ".github/check_consumer.py", "benchmark"]
+timeout_seconds = 180
+
+[profiles.regression]
+selector = "regression"
+command = ["python3", ".github/check_consumer.py", "regression"]
+timeout_seconds = 180
