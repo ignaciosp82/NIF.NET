@@ -1,13 +1,13 @@
 # VeriTrellis report: NIF.NET
 
-- Revision: af8b5c3e22b16e2e83b230f5e1947794c9d4188c
+- Revision: dd581c622194aa58da160c8e7b00e846c0d8c944
 - Requirements: 24 (FAILED 0, NEEDS_REVIEW 0, PARTIALLY_VERIFIED 0, VERIFIED 24)
 - Criteria: FAILED 0, PENDING 0, VERIFIED 28
 - Automated criteria with mapped tests: 28 of 28
 - Manual criteria: 0
 - Current test outcomes: ERROR 0, FAILED 0, PASSED 28, SKIPPED 0, TIMEOUT 0
 - Evidence records: 28 automated, 0 manual
-- Latest evidence: 2026-12-30T15:42:38.892Z
+- Latest evidence: 2026-12-30T20:29:04.341Z
 
 ## Requirements and evidence
 
@@ -27,7 +27,7 @@ VERIFIED · openspec/specs/nif/spec.md:13
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-1"></a>1 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | validation | validation | 2026-12-30T15:41:25.429Z | 3428 | 0 |
+| <a id="evidence-automated-1"></a>1 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | validation | validation | 2026-12-30T20:27:51.020Z | 3822 | 0 |
 
 #### NIF-001-02 Restrict validation to the requested type
 
@@ -39,7 +39,7 @@ VERIFIED · openspec/specs/nif/spec.md:17
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-2"></a>2 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | TypeSelection | TypeSelection | 2026-12-30T15:41:26.468Z | 1023 | 0 |
+| <a id="evidence-automated-2"></a>2 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | TypeSelection | TypeSelection | 2026-12-30T20:27:52.023Z | 984 | 0 |
 
 ### NIF-002 Package the library
 
@@ -57,7 +57,7 @@ VERIFIED · openspec/specs/nif/spec.md:26
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-3"></a>3 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | package | package | 2026-12-30T15:41:26.516Z | 26 | 0 |
+| <a id="evidence-automated-3"></a>3 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | package | package | 2026-12-30T20:27:52.098Z | 23 | 0 |
 
 ### NIF-003 Handle untrusted text
 
@@ -75,7 +75,7 @@ VERIFIED · openspec/specs/nif/spec.md:34
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-4"></a>4 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | IsValid&#95;MalformedInput&#95;ReturnsFalseForAllTypes | IsValid&#95;MalformedInput&#95;ReturnsFalseForAllTypes | 2026-12-30T15:41:27.608Z | 1076 | 0 |
+| <a id="evidence-automated-4"></a>4 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | IsValid&#95;MalformedInput&#95;ReturnsFalseForAllTypes | IsValid&#95;MalformedInput&#95;ReturnsFalseForAllTypes | 2026-12-30T20:27:53.159Z | 1029 | 0 |
 
 #### NIF-003-02 Preserve results across cultures
 
@@ -87,7 +87,7 @@ VERIFIED · openspec/specs/nif/spec.md:38
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-5"></a>5 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | IsValid&#95;LowercaseControlLetter&#95;IsCultureIndependent | IsValid&#95;LowercaseControlLetter&#95;IsCultureIndependent | 2026-12-30T15:41:28.860Z | 1053 | 0 |
+| <a id="evidence-automated-5"></a>5 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | IsValid&#95;LowercaseControlLetter&#95;IsCultureIndependent | IsValid&#95;LowercaseControlLetter&#95;IsCultureIndependent | 2026-12-30T20:27:54.401Z | 963 | 0 |
 
 ### NIF-004 Check DNI letters
 
@@ -105,7 +105,7 @@ VERIFIED · openspec/specs/nif/spec.md:47
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-6"></a>6 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | DniRemainders | DniRemainders | 2026-12-30T15:41:30.120Z | 1045 | 0 |
+| <a id="evidence-automated-6"></a>6 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | DniRemainders | DniRemainders | 2026-12-30T20:27:55.460Z | 956 | 0 |
 
 ### NIF-005 Check NIE prefixes
 
@@ -123,7 +123,7 @@ VERIFIED · openspec/specs/nif/spec.md:57
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-7"></a>7 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | NiePrefixes | NiePrefixes | 2026-12-30T15:41:31.169Z | 1033 | 0 |
+| <a id="evidence-automated-7"></a>7 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | NiePrefixes | NiePrefixes | 2026-12-30T20:27:56.428Z | 949 | 0 |
 
 ### NIF-006 Check entity controls
 
@@ -141,7 +141,7 @@ VERIFIED · openspec/specs/nif/spec.md:70
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-8"></a>8 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | EntityControls | EntityControls | 2026-12-30T15:41:32.198Z | 1014 | 0 |
+| <a id="evidence-automated-8"></a>8 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | EntityControls | EntityControls | 2026-12-30T20:27:57.414Z | 955 | 0 |
 
 ### NIF-009 Reject mutated identifiers
 
@@ -159,7 +159,7 @@ VERIFIED · openspec/specs/nif/spec.md:79
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-9"></a>9 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | GeneratedIdentifiers | GeneratedIdentifiers | 2026-12-30T15:41:33.237Z | 1023 | 0 |
+| <a id="evidence-automated-9"></a>9 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | GeneratedIdentifiers | GeneratedIdentifiers | 2026-12-30T20:27:58.401Z | 968 | 0 |
 
 ### NIF-012 Share one validator
 
@@ -177,7 +177,7 @@ VERIFIED · openspec/specs/nif/spec.md:87
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-10"></a>10 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | ConcurrentCalls | ConcurrentCalls | 2026-12-30T15:41:34.288Z | 1035 | 0 |
+| <a id="evidence-automated-10"></a>10 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | ConcurrentCalls | ConcurrentCalls | 2026-12-30T20:27:59.389Z | 970 | 0 |
 
 ### NIF-013 Preserve the public interface
 
@@ -195,7 +195,7 @@ VERIFIED · openspec/specs/nif/spec.md:95
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-11"></a>11 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | PublicContract | PublicContract | 2026-12-30T15:41:35.327Z | 1023 | 0 |
+| <a id="evidence-automated-11"></a>11 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | PublicContract | PublicContract | 2026-12-30T20:28:00.388Z | 980 | 0 |
 
 ### NIF-014 Install the Release artifact
 
@@ -213,7 +213,7 @@ VERIFIED · openspec/specs/nif/spec.md:103
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-12"></a>12 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | consumer | consumer | 2026-12-30T15:41:42.080Z | 6732 | 0 |
+| <a id="evidence-automated-12"></a>12 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | consumer | consumer | 2026-12-30T20:28:09.347Z | 8936 | 0 |
 
 ### NIF-010 Support .NET 10 consumers
 
@@ -231,7 +231,7 @@ VERIFIED · openspec/specs/nif/spec.md:111
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-13"></a>13 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | net10 | net10 | 2026-12-30T15:41:52.256Z | 10154 | 0 |
+| <a id="evidence-automated-13"></a>13 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | net10 | net10 | 2026-12-30T20:28:18.148Z | 8777 | 0 |
 
 ### NIF-011 Measure validation costs
 
@@ -249,7 +249,7 @@ VERIFIED · openspec/specs/nif/spec.md:119
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-14"></a>14 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | benchmark | benchmark | 2026-12-30T15:41:53.822Z | 1544 | 0 |
+| <a id="evidence-automated-14"></a>14 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | benchmark | benchmark | 2026-12-30T20:28:19.622Z | 1450 | 0 |
 
 ### NIF-015 Compare published behavior
 
@@ -267,7 +267,7 @@ VERIFIED · openspec/specs/nif/spec.md:127
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-15"></a>15 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | regression | regression | 2026-12-30T15:41:56.846Z | 3004 | 0 |
+| <a id="evidence-automated-15"></a>15 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | regression | regression | 2026-12-30T20:28:22.732Z | 3085 | 0 |
 
 ### NIF-007 Recognize numeric K, L and M identifiers
 
@@ -285,7 +285,7 @@ VERIFIED · openspec/specs/nif/spec.md:135
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-16"></a>16 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | SpecialIdentifiers | SpecialIdentifiers | 2026-12-30T15:41:57.875Z | 1013 | 0 |
+| <a id="evidence-automated-16"></a>16 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | SpecialIdentifiers | SpecialIdentifiers | 2026-12-30T20:28:23.770Z | 1019 | 0 |
 
 ### NIF-008 Enforce the supported identifier structures
 
@@ -303,7 +303,7 @@ VERIFIED · openspec/specs/nif/spec.md:150
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-17"></a>17 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | EntityPrefixSet | EntityPrefixSet | 2026-12-30T15:41:58.882Z | 991 | 0 |
+| <a id="evidence-automated-17"></a>17 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | EntityPrefixSet | EntityPrefixSet | 2026-12-30T20:28:24.757Z | 966 | 0 |
 
 #### NIF-008-02 Limit special identifiers to supported checksums
 
@@ -315,7 +315,7 @@ VERIFIED · openspec/specs/nif/spec.md:155
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-18"></a>18 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | SpecialNumericScope | SpecialNumericScope | 2026-12-30T15:41:59.891Z | 994 | 0 |
+| <a id="evidence-automated-18"></a>18 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | SpecialNumericScope | SpecialNumericScope | 2026-12-30T20:28:25.778Z | 1002 | 0 |
 
 ### NIF-016 Check external reference examples
 
@@ -333,7 +333,7 @@ VERIFIED · openspec/specs/nif/spec.md:164
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-19"></a>19 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | ReferenceExamples | ReferenceExamples | 2026-12-30T15:42:00.900Z | 993 | 0 |
+| <a id="evidence-automated-19"></a>19 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | ReferenceExamples | ReferenceExamples | 2026-12-30T20:28:26.767Z | 969 | 0 |
 
 ### NIF-017 Measure test effectiveness
 
@@ -351,7 +351,7 @@ VERIFIED · openspec/specs/nif/spec.md:173
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-20"></a>20 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | coverage | coverage | 2026-12-30T15:42:02.480Z | 1559 | 0 |
+| <a id="evidence-automated-20"></a>20 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | coverage | coverage | 2026-12-30T20:28:28.422Z | 1632 | 0 |
 
 #### NIF-017-02 Detect mutations
 
@@ -363,7 +363,7 @@ VERIFIED · openspec/specs/nif/spec.md:177
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-21"></a>21 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | mutations | mutations | 2026-12-30T15:42:31.773Z | 29273 | 0 |
+| <a id="evidence-automated-21"></a>21 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | mutations | mutations | 2026-12-30T20:28:57.101Z | 28656 | 0 |
 
 ### NIF-018 Detect valid compact identifiers
 
@@ -381,7 +381,7 @@ VERIFIED · openspec/specs/nif/spec.md:186
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-22"></a>22 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | DetectType | DetectType | 2026-12-30T15:42:32.806Z | 1016 | 0 |
+| <a id="evidence-automated-22"></a>22 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | DetectType | DetectType | 2026-12-30T20:28:58.070Z | 950 | 0 |
 
 ### NIF-019 Calculate control characters
 
@@ -399,7 +399,7 @@ VERIFIED · openspec/specs/nif/spec.md:194
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-23"></a>23 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | CalculateControl | CalculateControl | 2026-12-30T15:42:33.815Z | 994 | 0 |
+| <a id="evidence-automated-23"></a>23 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | CalculateControl | CalculateControl | 2026-12-30T20:28:59.128Z | 1038 | 0 |
 
 ### NIF-020 Normalize only on request
 
@@ -417,7 +417,7 @@ VERIFIED · openspec/specs/nif/spec.md:202
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-24"></a>24 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | NormalizeExplicitly | NormalizeExplicitly | 2026-12-30T15:42:34.812Z | 981 | 0 |
+| <a id="evidence-automated-24"></a>24 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | NormalizeExplicitly | NormalizeExplicitly | 2026-12-30T20:29:00.185Z | 1036 | 0 |
 
 ### NIF-021 Explain missing and malformed inputs
 
@@ -435,7 +435,7 @@ VERIFIED · openspec/specs/nif/spec.md:210
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-25"></a>25 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | DiagnoseInput | DiagnoseInput | 2026-12-30T15:42:35.821Z | 994 | 0 |
+| <a id="evidence-automated-25"></a>25 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | DiagnoseInput | DiagnoseInput | 2026-12-30T20:29:01.226Z | 1021 | 0 |
 
 ### NIF-022 Suggest control corrections
 
@@ -453,7 +453,7 @@ VERIFIED · openspec/specs/nif/spec.md:218
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-26"></a>26 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | DiagnoseControl | DiagnoseControl | 2026-12-30T15:42:36.845Z | 1008 | 0 |
+| <a id="evidence-automated-26"></a>26 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | DiagnoseControl | DiagnoseControl | 2026-12-30T20:29:02.269Z | 1024 | 0 |
 
 ### NIF-023 Respect the requested type
 
@@ -471,7 +471,7 @@ VERIFIED · openspec/specs/nif/spec.md:226
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-27"></a>27 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | DiagnoseType | DiagnoseType | 2026-12-30T15:42:37.871Z | 1011 | 0 |
+| <a id="evidence-automated-27"></a>27 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | DiagnoseType | DiagnoseType | 2026-12-30T20:29:03.315Z | 1025 | 0 |
 
 ### NIF-024 Respect custom validation policy
 
@@ -489,7 +489,7 @@ VERIFIED · openspec/specs/nif/spec.md:234
 
 | Evidence | Context | Result | Revision | Selector | Profile | Recorded | Duration (ms) | Exit code |
 |---|---|---|---|---|---|---|---|---|
-| <a id="evidence-automated-28"></a>28 | Current | PASSED | af8b5c3e22b16e2e83b230f5e1947794c9d4188c | DiagnoseCustomRejection | DiagnoseCustomRejection | 2026-12-30T15:42:38.892Z | 1005 | 0 |
+| <a id="evidence-automated-28"></a>28 | Current | PASSED | dd581c622194aa58da160c8e7b00e846c0d8c944 | DiagnoseCustomRejection | DiagnoseCustomRejection | 2026-12-30T20:29:04.341Z | 1007 | 0 |
 
 ## Regression comparison
 
