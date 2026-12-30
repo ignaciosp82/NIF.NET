@@ -1,0 +1,29 @@
+requirements:
+  - id: NIF-001
+    criteria:
+      - id: NIF-001-01
+        tests: [validation]
+      - id: NIF-001-02
+        tests: [TypeSelection]
+  - id: NIF-002
+    criteria:
+      - id: NIF-002-01
+        tests: [package]
+  - id: NIF-003
+    criteria:
+      - id: NIF-003-01
+        tests: [IsValid_MalformedInput_ReturnsFalseForAllTypes]
+      - id: NIF-003-02
+        tests: [IsValid_LowercaseControlLetter_IsCultureIndependent]
+  - id: NIF-004
+    criteria:
+      - id: NIF-004-01
+        tests: [DniRemainders]
+  - id: NIF-005
+    criteria:
+      - id: NIF-005-01
+        tests: [NiePrefixes]
+  - id: NIF-006
+    criteria:
+      - id: NIF-006-01
+        tests: [EntityControls]

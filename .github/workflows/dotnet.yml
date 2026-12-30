@@ -1,28 +1,62 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
-
-name: .NET
+name: CI and NuGet
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
+    tags: ['v*']
   pull_request:
-    branches: [ "main" ]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
-    - uses: actions/checkout@v4
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: 8.0.x
-    - name: Restore dependencies
-      run: dotnet restore
-    - name: Build
-      run: dotnet build --no-restore
-    - name: Test
-      run: dotnet test --no-build --verbosity normal
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build and pack
+        run: |
+          dotnet restore
+          dotnet build -c Release --no-restore
+          dotnet pack NIF.NET -c Release --no-build -o artifacts
+      - name: Install VeriTrellis
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL https://github.com/ignaciosp82/VeriTrellis/releases/download/v0.11.1/vt_0.11.1_linux_amd64.tar.gz -o vt.tar.gz
+          echo '5619bdd58ae335911fdfa3be4cd63fe88786baad26f95d10f91faefab562429a  vt.tar.gz' | sha256sum -c -
+          tar -xzf vt.tar.gz vt
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Run xUnit and package checks through VeriTrellis
+        shell: bash
+        run: |
+          vt init
+          vt requirements import --apply
+          vt verify --all --dry-run --format json > artifacts/plan.json
+          approval=$(jq -er '.approval' artifacts/plan.json)
+          result=0
+          vt verify --all --approve "$approval" || result=$?
+          vt report --format html > artifacts/report.html
+          vt gate --policy release.toml --format json > artifacts/gate.json
+          exit "$result"
+      - name: Upload verification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: |
+            artifacts/*.json
+            artifacts/report.html
+      - name: Upload verified NuGet package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NIF.NET
+          path: artifacts/*.nupkg
+          if-no-files-found: error
