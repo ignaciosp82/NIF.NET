@@ -69,3 +69,9 @@ requirements:
         tests: [EntityPrefixSet]
       - id: NIF-008-02
         tests: [SpecialNumericScope]
+  - id: NIF-017
+    criteria:
+      - id: NIF-017-01
+        tests: [coverage]
+      - id: NIF-017-02
+        tests: [mutations]

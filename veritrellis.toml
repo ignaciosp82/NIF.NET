@@ -99,3 +99,13 @@ timeout_seconds = 180
 selector = "SpecialNumericScope"
 command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.SpecialNumericScope", "--", "RunConfiguration.TreatNoTestsAsError=true"]
 timeout_seconds = 180
+
+[profiles.coverage]
+selector = "coverage"
+command = ["python3", ".github/check_quality.py", "coverage"]
+timeout_seconds = 180
+
+[profiles.mutations]
+selector = "mutations"
+command = ["python3", ".github/check_quality.py", "mutations"]
+timeout_seconds = 360
