@@ -75,3 +75,15 @@ requirements:
         tests: [coverage]
       - id: NIF-017-02
         tests: [mutations]
+  - id: NIF-018
+    criteria:
+      - id: NIF-018-01
+        tests: [DetectType]
+  - id: NIF-019
+    criteria:
+      - id: NIF-019-01
+        tests: [CalculateControl]
+  - id: NIF-020
+    criteria:
+      - id: NIF-020-01
+        tests: [NormalizeExplicitly]

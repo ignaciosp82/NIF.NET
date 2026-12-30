@@ -3,6 +3,13 @@ using System.Diagnostics;
 using NIF.NET;
 
 INIFValidator validator = new NIFValidator();
+#if CANDIDATE
+// Compile against the package through the original interface on both runtimes.
+if (validator.GetNIFType(validator.Normalize("12.345.678-z")) != NIFType.NaturalPerson
+    || validator.CalculateControlCharacter("C1234567", preferLetter: true) != 'D')
+    return 1;
+#endif
+
 string[] inputs = { "12345678Z", "X1234567L", "A87692000", "n7685328b",
     "12345678B", "Y1234567R", "A1234567D", "ABC12345678Z" };
 

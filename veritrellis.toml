@@ -109,3 +109,18 @@ timeout_seconds = 180
 selector = "mutations"
 command = ["python3", ".github/check_quality.py", "mutations"]
 timeout_seconds = 360
+
+[profiles.DetectType]
+selector = "DetectType"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.DetectType", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180
+
+[profiles.CalculateControl]
+selector = "CalculateControl"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.CalculateControl", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180
+
+[profiles.NormalizeExplicitly]
+selector = "NormalizeExplicitly"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.NormalizeExplicitly", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180

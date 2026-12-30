@@ -21,6 +21,8 @@ def consume(target="net8.0", baseline=False, benchmark=False):
         source = "https://api.nuget.org/v3/index.json" if baseline else str(artifacts)
         props = [f"-p:NifVersion={package}", f"-p:RestorePackagesPath={temp}/packages",
                  f"-p:TargetFramework={target}", f"-p:ArtifactsPath={temp}/build"]
+        if not baseline:
+            props.append("-p:DefineConstants=CANDIDATE")
         run(["dotnet", "restore", project, "--source", source,
              "-p:NuGetAudit=false", *props], cwd=temp, check=True)
         run(["dotnet", "build", project, "-c", "Release", "--no-restore", *props],
