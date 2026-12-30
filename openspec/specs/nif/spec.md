@@ -202,3 +202,35 @@ Normalize SHALL remove ASCII spaces, periods and hyphens, uppercase invariantly 
 #### Scenario: NIF-020-01 Normalize only on request
 - **WHEN** the user enters 12.345.678-z
 - **THEN** the compact result is 12345678Z, normalization is idempotent and strict validation still rejects the original input
+
+### Requirement: NIF-021 Explain missing and malformed inputs
+
+Validate SHALL distinguish missing input, incorrect length and unsupported bodies in that order.
+
+#### Scenario: NIF-021-01 Explain missing and malformed inputs
+- **WHEN** the input is null, empty, not nine characters long or has an invalid body
+- **THEN** the corresponding error is returned without a type or suggested control
+
+### Requirement: NIF-022 Suggest control corrections
+
+An incorrect control SHALL preserve the detected type and offer a valid replacement.
+
+#### Scenario: NIF-022-01 Suggest control corrections
+- **WHEN** the body accepts both digit and letter controls
+- **THEN** a letter input receives a letter suggestion and a digit input receives a digit suggestion
+
+### Requirement: NIF-023 Respect the requested type
+
+A type mismatch SHALL take precedence over a wrong control.
+
+#### Scenario: NIF-023-01 Respect the requested type
+- **WHEN** the caller supplies an incompatible or undefined type
+- **THEN** the result reports TypeMismatch with the actual type and no suggested control
+
+### Requirement: NIF-024 Respect custom validation policy
+
+Validate SHALL honor additional restrictions from INIFValidator implementations after structural and checksum validation.
+
+#### Scenario: NIF-024-01 Respect custom validation policy
+- **WHEN** the corresponding IsValid overload rejects an otherwise valid identifier
+- **THEN** the error is RejectedByValidator

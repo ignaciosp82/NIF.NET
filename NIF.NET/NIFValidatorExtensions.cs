@@ -5,6 +5,36 @@ namespace NIF.NET
 {
     public static class NIFValidatorExtensions
     {
+        /// <summary>Diagnoses a compact identifier without changing or retaining the input.</summary>
+        public static NIFValidationResult Validate(this INIFValidator validator, string? nif,
+            NIFType? requiredType = null)
+        {
+            if (validator == null)
+                throw new ArgumentNullException(nameof(validator));
+            if (string.IsNullOrEmpty(nif))
+                return new NIFValidationResult(NIFValidationError.MissingInput);
+            if (nif.Length != 9)
+                return new NIFValidationResult(NIFValidationError.InvalidLength);
+
+            var body = nif.AsSpan(0, 8);
+            var type = NIFValidator.ClassifyBody(body);
+            if (!type.HasValue)
+                return new NIFValidationResult(NIFValidationError.InvalidBody);
+            if (requiredType.HasValue && type != requiredType)
+                return new NIFValidationResult(NIFValidationError.TypeMismatch, type);
+
+            var actual = char.ToUpperInvariant(nif[8]);
+            var expected = NIFValidator.Control(body, type.Value, char.IsLetter(actual));
+            if (actual != expected)
+                return new NIFValidationResult(NIFValidationError.InvalidControlCharacter, type, expected);
+
+            bool accepted = requiredType.HasValue
+                ? validator.IsValid(nif, type.Value)
+                : validator.IsValid(nif);
+            return new NIFValidationResult(accepted ? NIFValidationError.None
+                : NIFValidationError.RejectedByValidator, type);
+        }
+
         /// <summary>Returns the type of a valid compact identifier, or null.</summary>
         public static NIFType? GetNIFType(this INIFValidator validator, string? nif)
         {

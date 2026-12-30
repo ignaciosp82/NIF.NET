@@ -124,3 +124,23 @@ timeout_seconds = 180
 selector = "NormalizeExplicitly"
 command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.NormalizeExplicitly", "--", "RunConfiguration.TreatNoTestsAsError=true"]
 timeout_seconds = 180
+
+[profiles.DiagnoseInput]
+selector = "DiagnoseInput"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.DiagnoseInput", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180
+
+[profiles.DiagnoseControl]
+selector = "DiagnoseControl"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.DiagnoseControl", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180
+
+[profiles.DiagnoseType]
+selector = "DiagnoseType"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.DiagnoseType", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180
+
+[profiles.DiagnoseCustomRejection]
+selector = "DiagnoseCustomRejection"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.DiagnoseCustomRejection", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 180

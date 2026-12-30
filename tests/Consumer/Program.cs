@@ -8,6 +8,10 @@ INIFValidator validator = new NIFValidator();
 if (validator.GetNIFType(validator.Normalize("12.345.678-z")) != NIFType.NaturalPerson
     || validator.CalculateControlCharacter("C1234567", preferLetter: true) != 'D')
     return 1;
+var result = validator.Validate("12345678A");
+if (result.IsValid || result.Error != NIFValidationError.InvalidControlCharacter
+    || result.Type != NIFType.NaturalPerson || result.ExpectedControlCharacter != 'Z')
+    return 1;
 #endif
 
 string[] inputs = { "12345678Z", "X1234567L", "A87692000", "n7685328b",
