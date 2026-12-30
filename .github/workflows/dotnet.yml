@@ -20,7 +20,9 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: |
+            8.0.x
+            10.0.x
       - name: Build and pack
         run: |
           dotnet restore
@@ -53,6 +55,7 @@ jobs:
         with:
           name: verification
           path: |
+            artifacts/benchmark.csv
             artifacts/*.json
             artifacts/report.html
       - name: Upload verified NuGet package
