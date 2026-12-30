@@ -178,3 +178,27 @@ to mutations. Restore the pinned tool with `dotnet tool restore` before verifica
 - **WHEN** Stryker.NET mutates the library
 - **THEN** at least one mutant is evaluated and tests kill at least 95% of eligible mutants
 - **AND** ignored and uncompilable mutants are excluded while timeouts receive no credit
+
+### Requirement: NIF-018 Detect valid compact identifiers
+
+GetNIFType SHALL return the matching type only after validation.
+
+#### Scenario: NIF-018-01 Detect valid compact identifiers
+- **WHEN** the input is null, malformed or has an invalid control
+- **THEN** the result is null. Valid DNI, NIE, entity and special identifiers return their specific types
+
+### Requirement: NIF-019 Calculate control characters
+
+CalculateControlCharacter SHALL accept exactly eight supported body characters, preserving leading zeros. Invalid bodies return null.
+
+#### Scenario: NIF-019-01 Calculate control characters
+- **WHEN** C1234567 is supplied
+- **THEN** the default result is 4 and preferLetter selects D. Mandatory controls are unchanged by this option
+
+### Requirement: NIF-020 Normalize only on request
+
+Normalize SHALL remove ASCII spaces, periods and hyphens, uppercase invariantly and preserve null.
+
+#### Scenario: NIF-020-01 Normalize only on request
+- **WHEN** the user enters 12.345.678-z
+- **THEN** the compact result is 12345678Z, normalization is idempotent and strict validation still rejects the original input

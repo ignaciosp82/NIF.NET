@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
 
 namespace NIF.NET
 {
@@ -11,71 +11,75 @@ namespace NIF.NET
         public const string legalPersonMustAny = "CDFGJUV";
         public const string legalPersonControlChars = "JABCDEFGHI";
 
-        private static readonly Regex naturalPersonRegex = new Regex(@$"\A[0-9]{{8}}[{naturalPersonControlChars}]\z");
-        private static readonly Regex foreignerRegex = new Regex(@$"\A[XYZ][0-9]{{7}}[{naturalPersonControlChars}]\z");
-        private static readonly Regex legalPersonRegex = new Regex(@$"\A[{legalPersonMustLetter + legalPersonMustNumber + legalPersonMustAny}][0-9]{{7}}[0-9{legalPersonControlChars}]\z");
-
-        private static readonly Regex specialPersonRegex = new Regex(@$"\A[KLM][0-9]{{7}}[{naturalPersonControlChars}]\z");
-
         public bool IsValid(string nif)
-        {
-            if (nif?.Length != 9)
-                return false;
-
-            nif = nif.ToUpperInvariant();
-            return IsValidNaturalPerson(nif) || IsValidLegalPerson(nif) || IsValidForeigner(nif) || IsValidSpecialPerson(nif);
-        }
+            => Validate(nif, null);
 
         public bool IsValid(string nif, NIFType type)
+            => Validate(nif, type);
+
+        private static bool Validate(string nif, NIFType? requiredType)
         {
             if (nif?.Length != 9)
                 return false;
 
-            nif = nif.ToUpperInvariant();
-            return type switch
-            {
-                NIFType.NaturalPerson => IsValidNaturalPerson(nif),
-                NIFType.Foreigner => IsValidForeigner(nif),
-                NIFType.LegalPerson => IsValidLegalPerson(nif),
-                NIFType.SpecialPerson => IsValidSpecialPerson(nif),
-                _ => false
-            };
-        }
-
-        private static bool IsValidNaturalPerson(string nif)
-            => naturalPersonRegex.IsMatch(nif)
-                && HasPersonalControl(nif, 0, 0);
-
-        private static bool IsValidForeigner(string nif)
-            => foreignerRegex.IsMatch(nif)
-                && HasPersonalControl(nif, 1, nif[0] - 'X');
-
-        private static bool IsValidSpecialPerson(string nif)
-            => specialPersonRegex.IsMatch(nif) && HasPersonalControl(nif, 1, 0);
-
-        private static bool HasPersonalControl(string nif, int start, int prefix)
-        {
-            int number = prefix;
-            for (int i = start; i < 8; i++)
-                number = number * 10 + CharToInt(nif[i]);
-
-            return naturalPersonControlChars[number % 23] == nif[^1];
-        }
-
-        private static bool IsValidLegalPerson(string nif)
-        {
-            if (!legalPersonRegex.IsMatch(nif))
-            {
+            var body = nif.AsSpan(0, 8);
+            var type = ClassifyBody(body);
+            if (!type.HasValue || (requiredType.HasValue && type != requiredType))
                 return false;
+
+            char control = char.ToUpperInvariant(nif[8]);
+            return Control(body, type.Value, char.IsLetter(control)) == control;
+        }
+
+        internal static NIFType? ClassifyBody(ReadOnlySpan<char> body)
+        {
+            for (int i = 1; i < body.Length; i++)
+            {
+                if (body[i] < '0' || body[i] > '9')
+                    return null;
             }
 
-            var firstChar = nif[0];
-            var controlChar = nif[^1];
+            char prefix = char.ToUpperInvariant(body[0]);
+            if (prefix >= '0' && prefix <= '9')
+                return NIFType.NaturalPerson;
+            if ("XYZ".Contains(prefix))
+                return NIFType.Foreigner;
+            if ("KLM".Contains(prefix))
+                return NIFType.SpecialPerson;
+            if ((legalPersonMustLetter + legalPersonMustNumber + legalPersonMustAny).Contains(prefix))
+                return NIFType.LegalPerson;
+            return null;
+        }
 
+        internal static char Control(ReadOnlySpan<char> body, NIFType type, bool preferLetter)
+        {
+            char prefix = char.ToUpperInvariant(body[0]);
+            if (type == NIFType.LegalPerson)
+            {
+                int value = EntityControlNumber(body);
+                bool letter = legalPersonMustLetter.Contains(prefix)
+                    || (preferLetter && legalPersonMustAny.Contains(prefix));
+                return letter ? legalPersonControlChars[value] : (char)('0' + value);
+            }
+
+            int number = type switch
+            {
+                NIFType.NaturalPerson => prefix - '0',
+                NIFType.Foreigner => prefix - 'X',
+                _ => 0
+            };
+            for (int i = 1; i < body.Length; i++)
+                number = number * 10 + (body[i] - '0');
+
+            return naturalPersonControlChars[number % 23];
+        }
+
+        private static int EntityControlNumber(ReadOnlySpan<char> body)
+        {
             int sum = 0;
             for (int i = 1; i <= 7; i++)
             {
-                int digit = CharToInt(nif[i]);
+                int digit = body[i] - '0';
                 if (i % 2 == 1)
                 {
                     digit *= 2;
@@ -83,14 +87,7 @@ namespace NIF.NET
                 }
                 sum += digit;
             }
-            int controlNumber = (10 - sum % 10) % 10;
-
-            return
-                ((legalPersonMustLetter + legalPersonMustAny).Contains(firstChar) && legalPersonControlChars[controlNumber] == controlChar)
-                || ((legalPersonMustNumber + legalPersonMustAny).Contains(firstChar) && CharToInt(controlChar) == controlNumber);
+            return (10 - sum % 10) % 10;
         }
-
-        private static int CharToInt(char c)
-            => c - '0';
     }
 }

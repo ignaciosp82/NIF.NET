@@ -36,6 +36,24 @@ From version 1.1.0, use `validator.IsValid("M1234567L", NIFType.SpecialPerson)` 
 
 Validation checks the format and control character. It cannot confirm whether an identifier has been issued.
 
+## Type, control character and formatting (1.2.0+)
+
+```csharp
+var compact = validator.Normalize("12.345.678-z"); // "12345678Z"
+validator.GetNIFType(compact);                    // NIFType.NaturalPerson
+validator.GetNIFType("12345678B");                // null (invalid control)
+
+validator.CalculateControlCharacter("12345678"); // 'Z'
+validator.CalculateControlCharacter("C1234567"); // '4'
+validator.CalculateControlCharacter("C1234567", preferLetter: true); // 'D'
+```
+
+`Normalize` removes spaces, periods and hyphens and converts letters to uppercase.
+It preserves other characters and returns null for null input. Call `IsValid` to check the result.
+
+Pass exactly eight characters without the control to `CalculateControlCharacter`.
+Unsupported bodies return null. The letter preference applies only when both controls are valid.
+
 ## Official NIF rules (BOE)
 
 - [Individuals — Real Decreto 1065/2007, articles 19–20](https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984#a19)
