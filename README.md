@@ -54,6 +54,22 @@ It preserves other characters and returns null for null input. Call `IsValid` to
 Pass exactly eight characters without the control to `CalculateControlCharacter`.
 Unsupported bodies return null. The letter preference applies only when both controls are valid.
 
+## Detailed validation (2.0.0+)
+
+```csharp
+var result = validator.Validate("12345678A");
+// IsValid = false, Type = NIFType.NaturalPerson
+// Error = NIFValidationError.InvalidControlCharacter
+// ExpectedControlCharacter = 'Z'
+
+var typed = validator.Validate("X1234567L", NIFType.NaturalPerson);
+// Error = NIFValidationError.TypeMismatch, Type = NIFType.Foreigner
+```
+
+`Validate` checks compact input. Call `Normalize` first to accept formatting.
+`Type` describes the eight-character body even when the final character is wrong.
+For entities with two controls, the suggestion follows the input's letter or digit form.
+
 ## Official NIF rules (BOE)
 
 - [Individuals — Real Decreto 1065/2007, articles 19–20](https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984#a19)

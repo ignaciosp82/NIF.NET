@@ -87,3 +87,19 @@ requirements:
     criteria:
       - id: NIF-020-01
         tests: [NormalizeExplicitly]
+  - id: NIF-021
+    criteria:
+      - id: NIF-021-01
+        tests: [DiagnoseInput]
+  - id: NIF-022
+    criteria:
+      - id: NIF-022-01
+        tests: [DiagnoseControl]
+  - id: NIF-023
+    criteria:
+      - id: NIF-023-01
+        tests: [DiagnoseType]
+  - id: NIF-024
+    criteria:
+      - id: NIF-024-01
+        tests: [DiagnoseCustomRejection]

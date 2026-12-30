@@ -12,12 +12,12 @@ namespace NIF.NET
         public const string legalPersonControlChars = "JABCDEFGHI";
 
         public bool IsValid(string nif)
-            => Validate(nif, null);
+            => ValidateCompact(nif, null);
 
         public bool IsValid(string nif, NIFType type)
-            => Validate(nif, type);
+            => ValidateCompact(nif, type);
 
-        private static bool Validate(string nif, NIFType? requiredType)
+        private static bool ValidateCompact(string nif, NIFType? requiredType)
         {
             if (nif?.Length != 9)
                 return false;
