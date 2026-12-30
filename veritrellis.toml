@@ -44,3 +44,23 @@ timeout_seconds = 120
 selector = "EntityControls"
 command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.EntityControls", "--", "RunConfiguration.TreatNoTestsAsError=true"]
 timeout_seconds = 120
+
+[profiles.GeneratedIdentifiers]
+selector = "GeneratedIdentifiers"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.GeneratedIdentifiers", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
+
+[profiles.ConcurrentCalls]
+selector = "ConcurrentCalls"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.ConcurrentCalls", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
+
+[profiles.PublicContract]
+selector = "PublicContract"
+command = ["dotnet", "test", "NIF.NET.Tests", "-c", "Release", "--no-build", "--filter", "FullyQualifiedName~.PublicContract", "--", "RunConfiguration.TreatNoTestsAsError=true"]
+timeout_seconds = 120
+
+[profiles.consumer]
+selector = "consumer"
+command = ["python3", ".github/check_consumer.py"]
+timeout_seconds = 120

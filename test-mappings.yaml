@@ -27,3 +27,19 @@ requirements:
     criteria:
       - id: NIF-006-01
         tests: [EntityControls]
+  - id: NIF-009
+    criteria:
+      - id: NIF-009-01
+        tests: [GeneratedIdentifiers]
+  - id: NIF-012
+    criteria:
+      - id: NIF-012-01
+        tests: [ConcurrentCalls]
+  - id: NIF-013
+    criteria:
+      - id: NIF-013-01
+        tests: [PublicContract]
+  - id: NIF-014
+    criteria:
+      - id: NIF-014-01
+        tests: [consumer]

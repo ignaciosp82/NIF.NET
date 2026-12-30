@@ -71,3 +71,35 @@ multiple. Its letter is indexed from zero in JABCDEFGHI.
 - **WHEN** the numeric body is 1234567 (control 4 or D) or 0000000 (0 or J)
 - **THEN** ABEH accept only the digit, PQRSWN only the letter and CDFGJUV either
 - **AND** 5 and E fail for body 1234567 regardless of prefix
+
+### Requirement: NIF-009 Reject mutated identifiers
+
+The validator SHALL distinguish generated DNI values from corrupted inputs.
+
+#### Scenario: NIF-009-01 Reject mutated identifiers
+- **WHEN** 1,000 eight-digit bodies are generated with seed 102
+- **THEN** the correct letter passes, while a shifted letter and a non-ASCII substitution fail
+
+### Requirement: NIF-012 Share one validator
+
+A validator instance SHALL produce consistent results across callers.
+
+#### Scenario: NIF-012-01 Share one validator
+- **WHEN** 6,000 parallel iterations mix valid and invalid DNI, NIE and entity identifiers
+- **THEN** both overloads return the expected result for every iteration
+
+### Requirement: NIF-013 Preserve the public interface
+
+INIFValidator SHALL retain both Boolean overloads and stable type values.
+
+#### Scenario: NIF-013-01 Preserve the public interface
+- **WHEN** a caller binds both overloads to delegates
+- **THEN** both accept a valid DNI and NaturalPerson, LegalPerson and Foreigner retain values 0, 1 and 2
+
+### Requirement: NIF-014 Install the Release artifact
+
+A .NET 8 application SHALL consume the exact package version using only the local feed.
+
+#### Scenario: NIF-014-01 Install the Release artifact
+- **WHEN** a consumer restores with an empty package cache and no project reference
+- **THEN** it builds and runs, accepts one example per type and rejects an overlong DNI
