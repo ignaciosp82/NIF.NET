@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace NIF.NET.Tests
 {
     public class NIFValidatorTests
@@ -6,6 +8,44 @@ namespace NIF.NET.Tests
 
         public NIFValidatorTests()
             => nifValidator = new NIFValidator();
+
+        [Fact]
+        public void IsValid_LowercaseControlLetter_IsCultureIndependent()
+        {
+            var previousCulture = CultureInfo.CurrentCulture;
+            try
+            {
+                CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
+                Assert.True(nifValidator.IsValid("n0000005i"));
+                Assert.True(nifValidator.IsValid("n0000005i", NIFType.LegalPerson));
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = previousCulture;
+            }
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData(null)]
+        [InlineData("1234567-Z")]
+        [InlineData("１２３４５６７８Z")]
+        [InlineData("X123 567L")]
+        [InlineData("A12345-74")]
+        [InlineData("         ")]
+        [InlineData("ABC12345678Z")]
+        [InlineData("000000000T")]
+        [InlineData("AX1234567L")]
+        [InlineData("AA00000000")]
+        [InlineData(" 12345678Z")]
+        [InlineData("12345678Z ")]
+        [InlineData("12345678Z\n")]
+        public void IsValid_MalformedInput_ReturnsFalseForAllTypes(string? nif)
+        {
+            Assert.False(nifValidator.IsValid(nif));
+            foreach (var type in Enum.GetValues<NIFType>())
+                Assert.False(nifValidator.IsValid(nif, type));
+        }
 
         [Theory]
         [InlineData("12345678Z", true)]
