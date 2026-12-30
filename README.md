@@ -1,6 +1,11 @@
 # NIF.NET
 
 [![NuGet](https://img.shields.io/nuget/v/NIF.NET.svg?cacheSeconds=300)](https://www.nuget.org/packages/NIF.NET)
+[![VeriTrellis quality gate](https://raw.githubusercontent.com/ignaciosp82/NIF.NET/veritrellis/badges/gate.svg)](https://github.com/ignaciosp82/NIF.NET/tree/veritrellis)
+[![VeriTrellis requirements](https://raw.githubusercontent.com/ignaciosp82/NIF.NET/veritrellis/badges/requirements.svg)](https://github.com/ignaciosp82/NIF.NET/tree/veritrellis)
+[![VeriTrellis acceptance criteria](https://raw.githubusercontent.com/ignaciosp82/NIF.NET/veritrellis/badges/criteria.svg)](https://github.com/ignaciosp82/NIF.NET/tree/veritrellis)
+
+[VeriTrellis report](https://github.com/ignaciosp82/NIF.NET/tree/veritrellis)
 
 ## Installation
 
