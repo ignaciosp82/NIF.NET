@@ -1,8 +1,6 @@
 name: CI and NuGet
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -45,6 +43,8 @@ jobs:
           result=0
           vt verify --all --approve "$approval" || result=$?
           vt report --format html > artifacts/report.html
+          vt report --format markdown > artifacts/README.md
+          vt badges --policy release.toml --output artifacts/badges
           vt gate --policy release.toml --format json > artifacts/gate.json
           exit "$result"
       - name: Upload verification reports
@@ -55,6 +55,8 @@ jobs:
           path: |
             artifacts/*.json
             artifacts/report.html
+            artifacts/README.md
+            artifacts/badges/*.svg
       - name: Upload verified NuGet package
         uses: actions/upload-artifact@v4
         with:
