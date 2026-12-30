@@ -73,3 +73,16 @@ jobs:
       - name: Deploy interactive VeriTrellis report
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the deployed report revision
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsSL --max-time 15 "${PAGE_URL}?revision=$GITHUB_SHA" -o "$RUNNER_TEMP/live.html" &&
+               grep -Fq "$GITHUB_SHA" "$RUNNER_TEMP/live.html"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages did not serve the expected report revision"
+          exit 1

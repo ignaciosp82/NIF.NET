@@ -53,3 +53,24 @@ jobs:
         run: |
           dotnet nuget push "release/NIF.NET.${GITHUB_REF_NAME#v}.nupkg" \
             --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+
+  release-notes:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Generate release notes after NuGet accepts the package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            exit 0
+          fi
+          previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --notes-start-tag "$previous" --title "NIF.NET ${GITHUB_REF_NAME#v}"
