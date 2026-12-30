@@ -54,8 +54,19 @@ jobs:
           dotnet nuget push "release/NIF.NET.${GITHUB_REF_NAME#v}.nupkg" \
             --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
 
-  release-notes:
+  availability:
     needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for public NuGet indexing and download
+        run: python3 -u .github/wait_nuget.py
+
+  release-notes:
+    needs: availability
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -64,7 +75,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Generate release notes after NuGet accepts the package
+      - name: Generate release notes after NuGet serves the package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -26,6 +26,10 @@ def validate(folder, tag, version, published):
     package = folder / f"NIF.NET.{version}.nupkg"
     if list(folder.glob("*.nupkg")) != [package]:
         raise ValueError("Expected exactly one NIF.NET package matching the tag")
+    check_identity(package, version)
+
+
+def check_identity(package, version):
     with ZipFile(package) as archive:
         manifest, = [name for name in archive.namelist() if name.endswith(".nuspec")]
         root = ElementTree.fromstring(archive.read(manifest))
